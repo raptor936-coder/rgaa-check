@@ -39,6 +39,8 @@ Une version française de ce document est disponible :
 - An RGAA checker that the editors' browsers can reach over HTTPS. The checker
   is a separate web application (Node.js), which you host yourself or use as
   a service. Its address is set on the module settings page.
+  Source code and installation instructions:
+  [github.com/raptor936-coder/rgaa-check](https://github.com/raptor936-coder/rgaa-check) (AGPL-3.0-or-later).
 
 
 ## Installation

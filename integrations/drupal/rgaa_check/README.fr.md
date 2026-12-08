@@ -5,6 +5,7 @@
 Ajoute à CKEditor 5 un bouton **« Vérifier l'accessibilité »**. Le bouton ouvre l'outil RGAA dans une fenêtre, sur le contenu en cours de rédaction. Après les corrections, le code corrigé peut être renvoyé dans l'éditeur.
 
 - Compatible Drupal 10.3 et 11. Testé avec Drupal 11.4.14 (PHP 8.5), sous Chromium et Firefox.
+- **Outil d'analyse requis** : une application web séparée (Node.js), à héberger vous-même. Code source et installation : [github.com/raptor936-coder/rgaa-check](https://github.com/raptor936-coder/rgaa-check) (AGPL-3.0 ou ultérieure).
 - Aucune dépendance et aucune étape de compilation : le plugin utilise les paquets CKEditor 5 fournis par Drupal.
 - **Confidentialité** : l'analyse se fait dans le navigateur du rédacteur. Le contenu passe de la page Drupal à l'outil par `postMessage`, sans être envoyé à aucun serveur.
 
