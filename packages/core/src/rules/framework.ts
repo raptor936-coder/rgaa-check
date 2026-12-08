@@ -1,4 +1,4 @@
-// Cadre commun des règles ESIEE-IT (contrôles complémentaires à axe-core, sur le code source).
+// Cadre commun des règles RGAA Check (contrôles complémentaires à axe-core, sur le code source).
 import type { Confidence, Finding, Fix, Scope, Severity, Theme } from '../types.ts';
 import type { ParsedSource, El } from '../html/parse.ts';
 import { nearestLoc, selectorOf, snippetOf } from '../html/parse.ts';

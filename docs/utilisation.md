@@ -56,7 +56,7 @@ Le contenu reste dans votre navigateur : il n'est envoyé à aucun serveur.
 - **Critères RGAA** : statut de chacun des 106 critères (non conforme, à vérifier, non testable automatiquement, réussi, non applicable).
 - **Code et aperçu** : le code avec la zone concernée surlignée (bouton « Voir dans le code » sur chaque fiche) et un aperçu visuel sans aucun script.
 
-Chaque fiche indique le niveau de **confiance** de la détection (élevée, moyenne, faible) et le contrôle d'origine (axe-core ou règle ESIEE-IT).
+Chaque fiche indique le niveau de **confiance** de la détection (élevée, moyenne, faible) et le contrôle d'origine (axe-core ou règle RGAA Check).
 
 ## 6. Corriger
 

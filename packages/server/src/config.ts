@@ -11,7 +11,7 @@ export const config = {
   allowedPorts: (process.env.RGAA_ALLOWED_PORTS ?? '80,443').split(',').map((p) => Number(p.trim())).filter(Boolean),
   /**
    * Noms d'hôtes internes explicitement autorisés malgré une adresse privée (ex. préproduction
-   * sur le réseau ESIEE-IT). Vide par défaut : seules les adresses publiques sont accessibles.
+   * sur un réseau interne). Vide par défaut : seules les adresses publiques sont accessibles.
    */
   allowedPrivateHosts: (process.env.RGAA_ALLOWED_PRIVATE_HOSTS ?? '').split(',').map((h) => h.trim().toLowerCase()).filter(Boolean),
   navigationTimeoutMs: num(process.env.RGAA_NAV_TIMEOUT_MS, 20_000),
@@ -35,7 +35,7 @@ export const config = {
   discoverCacheMs: num(process.env.RGAA_DISCOVER_CACHE_MIN, 60) * 60_000,
   /** Nombre maximal de pages d'une analyse groupée (plusieurs pages d'un site). 0 : sans limite. */
   siteMaxPages: num(process.env.RGAA_SITE_MAX_PAGES, 30) || UNLIMITED,
-  userAgent: process.env.RGAA_USER_AGENT ?? 'Mozilla/5.0 (compatible; RGAA-ESIEE-IT/0.1; audit d’accessibilité)',
+  userAgent: process.env.RGAA_USER_AGENT ?? 'Mozilla/5.0 (compatible; RGAA-Check/0.1; audit d’accessibilité)',
   /**
    * Sites Drupal autorisés à intégrer l'outil (bouton « Vérifier l'accessibilité » de CKEditor),
    * ex. « https://www.esiee-it.fr ». « * » : n'importe quel site. Vide : l'outil ne peut être affiché

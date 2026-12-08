@@ -102,7 +102,7 @@ export class FilteringProxy {
     } catch (e) {
       s.blocked.add(`${req.url} (${(e as BlockedError).code ?? 'ERREUR'})`);
       res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8', 'X-RGAA-Blocked': '1' });
-      res.end('Bloqué par RGAA ESIEE-IT');
+      res.end('Bloqué par RGAA Check');
     }
   }
 

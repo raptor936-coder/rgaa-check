@@ -67,7 +67,7 @@ test('contenu malveillant : aucun script exécuté, aucune requête externe @mul
   page.on('dialog', (d) => ((dialog = true), d.dismiss()));
   await setCode(page, readFileSync(fixture('14-securite.html'), 'utf8'));
   await analyse(page);
-  await expect(page).toHaveTitle(/RGAA ESIEE-IT/);
+  await expect(page).toHaveTitle(/RGAA Check/);
   // L'application est intacte (le code piégé n'apparaît que comme texte dans les extraits).
   await expect(page.getByRole('navigation', { name: 'Navigation principale' })).toBeVisible();
   expect(await page.evaluate(() => document.body.innerHTML === 'PWNED')).toBe(false);

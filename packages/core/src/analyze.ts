@@ -1,4 +1,4 @@
-// Assemblage d'une analyse complète : règles ESIEE-IT + résultats axe-core + statut des 106 critères.
+// Assemblage d'une analyse complète : règles RGAA Check + résultats axe-core + statut des 106 critères.
 import type { AnalysisOptions, AnalysisResult, CriterionResult, Finding, RuleResult, RunnerOutput, Theme } from './types.ts';
 import { parseSource, getAttr, type ParsedSource, type El } from './html/parse.ts';
 import { runEsieeRules } from './rules/index.ts';
@@ -142,7 +142,7 @@ export function buildAnalysis(input: BuildInput): AnalysisResult {
 
   return {
     schema: 1,
-    tool: { name: 'RGAA ESIEE-IT', version: TOOL_VERSION, axeVersion: runner?.axeVersion ?? 'non exécuté', referentiel: REFERENTIEL_VERSION },
+    tool: { name: 'RGAA Check', version: TOOL_VERSION, axeVersion: runner?.axeVersion ?? 'non exécuté', referentiel: REFERENTIEL_VERSION },
     mode: options.mode,
     scope: options.scope,
     target: { name: options.name, url: options.url, finalUrl: options.finalUrl },

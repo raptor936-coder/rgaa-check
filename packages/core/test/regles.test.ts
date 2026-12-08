@@ -7,7 +7,7 @@ const run = (name: string, scope: 'fragment' | 'page' = 'fragment') =>
   buildAnalysis({ source: fixture(name), runner: null, options: { mode: 'html', scope, name } });
 const ids = (r: ReturnType<typeof run>) => r.findings.map((f) => f.ruleId);
 
-describe('règles ESIEE-IT', () => {
+describe('règles RGAA Check', () => {
   it('le référentiel contient les 106 critères du RGAA 4.1.2', () => {
     expect(CRITERIA).toHaveLength(106);
     expect(CRITERIA.find((c) => c.id === '3.2')?.title).toMatch(/contraste/);

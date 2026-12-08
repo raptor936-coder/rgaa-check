@@ -39,7 +39,7 @@ export function App() {
 
   // Changement de page : titre du document mis à jour et focus placé sur le titre principal.
   useEffect(() => {
-    document.title = `${TITLES[route.name]} – RGAA ESIEE-IT`;
+    document.title = `${TITLES[route.name]} – RGAA Check`;
     if (first.current) {
       first.current = false;
       const h1 = mainRef.current?.querySelector('h1') ?? null;
@@ -76,7 +76,7 @@ export function App() {
       <header className="bg-bleu text-white">
         <div className="mx-auto max-w-7xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <a href="#/" className="text-xl font-extrabold tracking-tight text-white no-underline focus-visible:outline-white">
-            RGAA <span className="font-bold">ESIEE-IT</span>
+            RGAA <span className="font-bold">Check</span>
           </a>
           <nav aria-label="Navigation principale">
             <ul className="flex flex-wrap gap-1">
@@ -122,7 +122,7 @@ export function App() {
       </main>
       <footer className="border-t border-bord bg-fond mt-12">
         <div className="mx-auto max-w-7xl px-4 py-4 text-sm text-texte-fort">
-          RGAA ESIEE-IT – outil interne d’aide au contrôle de l’accessibilité · Référentiel RGAA 4.1.2 · Moteur axe-core. Les résultats ne constituent pas un audit de conformité. Les contenus analysés restent
+          RGAA Check – outil interne d’aide au contrôle de l’accessibilité · Référentiel RGAA 4.1.2 · Moteur axe-core. Les résultats ne constituent pas un audit de conformité. Les contenus analysés restent
           sur votre poste (historique stocké dans ce navigateur).
         </div>
       </footer>

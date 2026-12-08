@@ -78,7 +78,7 @@ export function FindingCard({ finding: f, decision, onDecide, onShowCode, canFix
           {f.recommendation}
         </p>
         <p className="text-texte-fort">
-          Confiance de la détection : <strong>{CONFIDENCE_LABEL[f.confidence]}</strong> · Contrôle : {f.engine === 'axe' ? `axe-core (${f.ruleId})` : `RGAA ESIEE-IT (${f.ruleId})`}
+          Confiance de la détection : <strong>{CONFIDENCE_LABEL[f.confidence]}</strong> · Contrôle : {f.engine === 'axe' ? `axe-core (${f.ruleId})` : `RGAA Check (${f.ruleId})`}
           {f.helpUrl && (
             <>
               {' · '}

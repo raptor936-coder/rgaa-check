@@ -74,7 +74,7 @@ export function HtmlPage() {
   async function run() {
     if (!draft.code.trim() || tooBig) return;
     setError(null);
-    setBusy('Analyse en cours : rendu isolé du contenu, contrôles axe-core et contrôles ESIEE-IT…');
+    setBusy('Analyse en cours : rendu isolé du contenu, contrôles axe-core et contrôles RGAA Check…');
     announce('Analyse en cours.');
     try {
       const name = draft.name.trim() || `Contenu HTML du ${new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}`;

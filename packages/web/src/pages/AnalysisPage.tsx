@@ -260,7 +260,7 @@ function AnalysisView({ initial }: { initial: StoredAnalysis }) {
                   <Badge tone={x.status === 'pass' ? 'succes' : x.status === 'violation' ? 'erreur' : x.status === 'manual' ? 'alerte' : 'neutre'}>
                     {{ pass: 'Réussi', violation: 'Non-conformité', manual: 'À vérifier', inapplicable: 'Non applicable' }[x.status]}
                   </Badge>{' '}
-                  {x.title} <span className="text-xs">({x.engine === 'axe' ? 'axe-core' : 'ESIEE-IT'} – {x.criteria.join(', ') || 'bonne pratique'})</span>
+                  {x.title} <span className="text-xs">({x.engine === 'axe' ? 'axe-core' : 'RGAA Check'} – {x.criteria.join(', ') || 'bonne pratique'})</span>
                   {x.justification && <span className="text-xs"> – {x.justification}</span>}
                 </li>
               ))}

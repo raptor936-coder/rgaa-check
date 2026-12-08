@@ -66,7 +66,7 @@ export async function prepareInWorker(source: string, scope: Scope, base: { base
   return { doc, ref };
 }
 
-/** Assemble l'analyse (règles ESIEE-IT + résultats axe-core + critères). */
+/** Assemble l'analyse (règles RGAA Check + résultats axe-core + critères). */
 export function buildInWorker(input: Omit<BuildInput, 'parsed'>, prepared?: number): Promise<AnalysisResult> {
   return call<AnalysisResult>({ id: ++seq, type: 'build', input, prepared }, () => {
     const p = prepared !== undefined ? localParsed.get(prepared) : undefined;

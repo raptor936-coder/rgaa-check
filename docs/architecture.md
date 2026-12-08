@@ -26,7 +26,7 @@ scripts/    génération du référentiel RGAA à partir des données DINUM
 | `html/sandbox.ts` | Construction des documents isolés (analyse, aperçu) ; neutralisation des `on*`, `<meta http-equiv>`, `<base href>` sans changer la longueur du texte |
 | `axe/runner.js` | Script exécuté dans le document analysé : lance axe-core et repère chaque élément par son rang dans l'arbre |
 | `axe/convert.ts` | Conversion des résultats axe en fiches (critères, gravité, explications en français, corrections) |
-| `rules/` | Une trentaine de règles ESIEE-IT propres à Drupal/CKEditor (fausses listes, faux titres, `<drupal-media>`, liens ambigus…) |
+| `rules/` | Une trentaine de règles RGAA Check propres à Drupal/CKEditor (fausses listes, faux titres, `<drupal-media>`, liens ambigus…) |
 | `fix/` | Corrections sous forme de **patchs texte** (début, fin, texte) appliqués au code d'origine ; contrôle de préservation |
 | `analyze.ts` | Assemblage : statut des critères, non-applicabilité justifiée, score, limites |
 | `report/html.ts` | Rapport HTML autonome (également utilisé pour le PDF) |
@@ -42,7 +42,7 @@ scripts/    génération du référentiel RGAA à partir des données DINUM
 
 React 19, Tailwind 4, react-aria-components (onglets accessibles), CodeMirror 6 (éditeur et diff), Dexie (IndexedDB). Dans l'historique, le code analysé, les résultats détaillés et la version corrigée sont compressés (gzip, `CompressionStream` du navigateur) : environ 40 ko par page publiée au lieu de 300 à 500 ko. Un résumé reste en clair pour la liste de l'historique ; les analyses enregistrées sans compression par une version précédente s'ouvrent toujours. Les écrans lourds sont chargés à la demande : environ 230 ko de JavaScript au premier affichage. Navigation par ancre (`#/html`…), titre de page mis à jour, focus placé sur le titre `<h1>` à chaque changement d'écran, et une région `aria-live` pour les annonces.
 
-**Web Worker** : l'analyse syntaxique (parse5), le document isolé, les règles ESIEE-IT et l'assemblage des résultats s'exécutent dans un Web Worker (`engine/worker.ts`). L'interface reste réactive pendant l'analyse d'un gros contenu. Si le navigateur ne peut pas démarrer le worker, le calcul se fait dans le fil principal.
+**Web Worker** : l'analyse syntaxique (parse5), le document isolé, les règles RGAA Check et l'assemblage des résultats s'exécutent dans un Web Worker (`engine/worker.ts`). L'interface reste réactive pendant l'analyse d'un gros contenu. Si le navigateur ne peut pas démarrer le worker, le calcul se fait dans le fil principal.
 
 **Analyse HTML dans le navigateur** :
 

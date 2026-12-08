@@ -1,4 +1,4 @@
-// Serveur RGAA ESIEE-IT : API d'analyse d'URL + service de l'application web (en production).
+// Serveur RGAA Check : API d'analyse d'URL + service de l'application web (en production).
 import { existsSync } from 'node:fs';
 import Fastify from 'fastify';
 import fastifyStatic from '@fastify/static';
@@ -56,7 +56,7 @@ export async function buildServer() {
   // (voir /api/site/discover) n'est pas comptée dans la limite par minute.
   await app.register(rateLimit, { global: false, hook: 'preHandler' });
 
-  app.get('/api/health', async () => ({ ok: true, name: 'RGAA ESIEE-IT', version: TOOL_VERSION }));
+  app.get('/api/health', async () => ({ ok: true, name: 'RGAA Check', version: TOOL_VERSION }));
 
   app.post(
     '/api/analyze-url',

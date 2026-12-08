@@ -32,7 +32,7 @@ export function registerAccess(app: FastifyInstance, user: string, password: str
     }
     return reply
       .code(401)
-      .header('WWW-Authenticate', 'Basic realm="RGAA ESIEE-IT (test)", charset="UTF-8"')
+      .header('WWW-Authenticate', 'Basic realm="RGAA Check (test)", charset="UTF-8"')
       .type('text/plain; charset=utf-8')
       .send('Accès réservé aux testeurs : identifiant et mot de passe requis.');
   });

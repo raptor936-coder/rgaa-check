@@ -157,14 +157,14 @@ ${REPORT_CSS}
 </head>
 <body>
 <header>
-  <p>RGAA ESIEE-IT – rapport généré automatiquement</p>
+  <p>RGAA Check – rapport généré automatiquement</p>
   <h1>${esc(title)}</h1>
   <dl>
     <dt>Site</dt><dd>${esc(site.name)}</dd>
     <dt>Date de l'analyse</dt><dd>${esc(fmtDate(site.date))}</dd>
     <dt>Pages</dt><dd>${s.analysed} analysée(s)${s.failed ? `, ${s.failed} en échec` : ''} (sélection : ${esc(site.mode)})</dd>
     <dt>Référentiel</dt><dd>${esc(REFERENTIEL_VERSION)}</dd>
-    <dt>Outil</dt><dd>RGAA ESIEE-IT ${esc(TOOL_VERSION)}</dd>
+    <dt>Outil</dt><dd>RGAA Check ${esc(TOOL_VERSION)}</dd>
   </dl>
 </header>
 <main>

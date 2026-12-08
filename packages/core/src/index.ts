@@ -1,4 +1,4 @@
-// Point d'entrée du moteur RGAA ESIEE-IT (utilisable dans le navigateur et dans Node).
+// Point d'entrée du moteur RGAA Check (utilisable dans le navigateur et dans Node).
 export * from './types.ts';
 export * from './themes.ts';
 export { CRITERIA, TOPICS, REFERENTIEL_VERSION, getCriterion, criterionUrl } from './referentiel/index.ts';

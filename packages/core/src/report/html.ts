@@ -61,7 +61,7 @@ export function renderReportHtml(r: AnalysisResult, extras: ReportExtras = {}): 
         <dt>Gravité</dt><dd>${esc(SEVERITY_LABEL[f.severity])}</dd>
         <dt>Confiance de la détection</dt><dd>${esc(CONFIDENCE_LABEL[f.confidence])}</dd>
         <dt>Localisation</dt><dd>${esc(loc(f))}</dd>
-        <dt>Contrôle</dt><dd>${esc(f.engine === 'axe' ? `axe-core (${f.ruleId})` : `RGAA ESIEE-IT (${f.ruleId})`)}</dd>
+        <dt>Contrôle</dt><dd>${esc(f.engine === 'axe' ? `axe-core (${f.ruleId})` : `RGAA Check (${f.ruleId})`)}</dd>
       </dl>
       <pre><code>${esc(f.element.snippet)}</code></pre>
       <p>${esc(f.explanation).replace(/\n/g, '<br>')}</p>
@@ -81,7 +81,7 @@ ${REPORT_CSS}</style>
 </head>
 <body>
 <header>
-  <p>RGAA ESIEE-IT – rapport généré automatiquement</p>
+  <p>RGAA Check – rapport généré automatiquement</p>
   <h1>${esc(title)}</h1>
   <dl>
     <dt>Contenu analysé</dt><dd>${esc(r.target.name)}${r.target.url ? ` – <a href="${esc(r.target.url)}">${esc(r.target.url)}</a>` : ''}${r.target.finalUrl && r.target.finalUrl !== r.target.url ? ` (après redirection : ${esc(r.target.finalUrl)})` : ''}</dd>
@@ -140,7 +140,7 @@ ${extras.ignored?.length ? `<h2>Constats ignorés par l'utilisateur (${extras.ig
   <tbody>${r.rules
     .map(
       (x) =>
-        `<tr><td>${esc(x.title)} <small>(${esc(x.engine === 'axe' ? 'axe-core' : 'ESIEE-IT')} : ${esc(x.ruleId)})</small></td><td>${esc(themeLabel(x.theme))}</td><td>${esc(x.criteria.join(', ') || '–')}</td><td>${esc({ violation: 'Non-conformité', manual: 'À vérifier', pass: 'Réussi', inapplicable: 'Non applicable' }[x.status])}${x.justification ? ` – ${esc(x.justification)}` : ''}${x.count ? ` (${x.count})` : ''}</td></tr>`,
+        `<tr><td>${esc(x.title)} <small>(${esc(x.engine === 'axe' ? 'axe-core' : 'RGAA Check')} : ${esc(x.ruleId)})</small></td><td>${esc(themeLabel(x.theme))}</td><td>${esc(x.criteria.join(', ') || '–')}</td><td>${esc({ violation: 'Non-conformité', manual: 'À vérifier', pass: 'Réussi', inapplicable: 'Non applicable' }[x.status])}${x.justification ? ` – ${esc(x.justification)}` : ''}${x.count ? ` (${x.count})` : ''}</td></tr>`,
     )
     .join('')}</tbody>
 </table>

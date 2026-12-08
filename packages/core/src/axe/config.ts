@@ -18,7 +18,7 @@ const FRAGMENT_DISABLED = [
   'landmark-no-duplicate-contentinfo',
 ];
 
-/** Règles toujours désactivées : remplacées par une règle ESIEE-IT plus précise, ou hors RGAA 4.1.2. */
+/** Règles toujours désactivées : remplacées par une règle RGAA Check plus précise, ou hors RGAA 4.1.2. */
 const ALWAYS_DISABLED = [
   'heading-order', // remplacée par esiee-titres-hierarchie (avec position et correction)
   'frame-tested', // les contenus des iframes ne sont jamais chargés (sécurité)

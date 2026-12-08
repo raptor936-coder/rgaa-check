@@ -2,7 +2,7 @@ export function Home() {
   return (
     <div className="space-y-8">
       <section className="rounded-2xl bg-fond border border-bord p-6 sm:p-10">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-bleu">RGAA ESIEE-IT</h1>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-bleu">RGAA Check</h1>
         <p className="mt-3 max-w-3xl text-lg">
           Contrôlez l’accessibilité de vos contenus avant publication sur le site ESIEE-IT. L’outil applique des contrôles automatisés rattachés au RGAA 4.1.2, liste les points à vérifier vous-même et
           propose des corrections prudentes du code HTML, sans jamais modifier votre version d’origine.

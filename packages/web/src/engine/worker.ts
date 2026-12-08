@@ -1,4 +1,4 @@
-// Web Worker : analyse syntaxique (parse5), règles ESIEE-IT et assemblage des résultats hors du
+// Web Worker : analyse syntaxique (parse5), règles RGAA Check et assemblage des résultats hors du
 // fil principal, pour que l'interface reste réactive pendant l'analyse d'un gros contenu.
 // Le worker ne fait que du calcul sur du texte : il n'a accès ni au DOM ni au réseau de l'application.
 import { buildAnalysis, buildAnalysisDocument, parseSource, type BuildInput, type ParsedSource, type Scope } from '@rgaa/core';
