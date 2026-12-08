@@ -6,3 +6,7 @@ include:
       - '/includes/include.drupalci.main.yml'
       - '/includes/include.drupalci.variables.yml'
       - '/includes/include.drupalci.workflows.yml'
+
+variables:
+  # French files are checked by people, not by the English spell checker.
+  _CSPELL_IGNORE_PATHS: 'README.fr.md, translations/*.po'

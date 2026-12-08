@@ -21,17 +21,34 @@
   const COLOR = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
   let counter = 0;
 
-  /** Origin (scheme + host + port) of the checker, or null if the address is invalid. */
+  /**
+   * Returns the origin (scheme, host and port) of the checker.
+   *
+   * @param {string} url
+   *   The checker address.
+   *
+   * @return {string|null}
+   *   The origin, or null if the address is invalid.
+   */
   function originOf(url) {
     try {
       const u = new URL(url);
-      return u.protocol === 'https:' || u.protocol === 'http:' ? u.origin : null;
+      return u.protocol === 'https:' || u.protocol === 'http:'
+        ? u.origin
+        : null;
     } catch (e) {
       return null;
     }
   }
 
-  /** Replaces the whole editor content, as a single undoable step. */
+  /**
+   * Replaces the whole editor content, as a single undoable step.
+   *
+   * @param {object} editor
+   *   The CKEditor 5 instance.
+   * @param {string} html
+   *   The corrected HTML.
+   */
   function replaceContent(editor, html) {
     const { model } = editor;
     const fragment = editor.data.toModel(editor.data.processor.toView(html));
@@ -45,7 +62,9 @@
   function openDialog(editor, config) {
     const origin = originOf(config.toolUrl || '');
     if (!origin) {
-      const msg = Drupal.t('The RGAA checker address is not configured. An administrator must set it in Configuration > Content authoring > RGAA Check.');
+      const msg = Drupal.t(
+        'The RGAA checker address is not configured. An administrator must set it in Configuration > Content authoring > RGAA Check.',
+      );
       Drupal.announce(msg, 'assertive');
       // eslint-disable-next-line no-alert
       window.alert(msg);
@@ -79,11 +98,20 @@
 
     function onMessage(e) {
       // Only messages from OUR iframe, coming from the configured address, are handled.
-      if (e.source !== frame.contentWindow || e.origin !== origin || !e.data || typeof e.data.type !== 'string') return;
+      if (
+        e.source !== frame.contentWindow ||
+        e.origin !== origin ||
+        !e.data ||
+        typeof e.data.type !== 'string'
+      )
+        return;
       if (e.data.type === 'rgaa-drupal-ready') {
         const html = editor.getData();
         if (html.length > MAX_LENGTH) {
-          Drupal.announce(Drupal.t('The content is too large to be checked (2 MB maximum).'), 'assertive');
+          Drupal.announce(
+            Drupal.t('The content is too large to be checked (2 MB maximum).'),
+            'assertive',
+          );
           return;
         }
         frame.contentWindow.postMessage(
@@ -91,23 +119,51 @@
             type: 'rgaa-drupal-content',
             version: 1,
             html,
-            name: (document.querySelector('[data-drupal-selector="edit-title-0-value"]') || {}).value || document.title,
-            textColor: COLOR.test(config.textColor || '') ? config.textColor : undefined,
-            backgroundColor: COLOR.test(config.backgroundColor || '') ? config.backgroundColor : undefined,
+            name:
+              (
+                document.querySelector(
+                  '[data-drupal-selector="edit-title-0-value"]',
+                ) || {}
+              ).value || document.title,
+            textColor: COLOR.test(config.textColor || '')
+              ? config.textColor
+              : undefined,
+            backgroundColor: COLOR.test(config.backgroundColor || '')
+              ? config.backgroundColor
+              : undefined,
           },
           origin,
         );
-      } else if (e.data.type === 'rgaa-drupal-apply' && typeof e.data.html === 'string' && e.data.html.length <= MAX_LENGTH) {
+      } else if (
+        e.data.type === 'rgaa-drupal-apply' &&
+        typeof e.data.html === 'string' &&
+        e.data.html.length <= MAX_LENGTH
+      ) {
         if (editor.isReadOnly) {
           // eslint-disable-next-line no-alert
-          window.alert(Drupal.t('The editor is read-only: the corrected code cannot be placed in it.'));
+          window.alert(
+            Drupal.t(
+              'The editor is read-only: the corrected code cannot be placed in it.',
+            ),
+          );
           return;
         }
-        // eslint-disable-next-line no-alert
-        if (!window.confirm(Drupal.t('Replace the editor content with the corrected code? You can undo with Ctrl+Z (Cmd+Z on Mac).'))) return;
+        if (
+          // eslint-disable-next-line no-alert
+          !window.confirm(
+            Drupal.t(
+              'Replace the editor content with the corrected code? You can undo with Ctrl+Z (Cmd+Z on Mac).',
+            ),
+          )
+        )
+          return;
         replaceContent(editor, e.data.html);
         dialog.close();
-        Drupal.announce(Drupal.t('The corrected code has been placed in the editor. Save the content to keep the corrections.'));
+        Drupal.announce(
+          Drupal.t(
+            'The corrected code has been placed in the editor. Save the content to keep the corrections.',
+          ),
+        );
       }
     }
 
@@ -132,7 +188,11 @@
       const config = editor.config.get('rgaaCheck') || {};
       editor.ui.componentFactory.add('rgaaCheck', (locale) => {
         const button = new ButtonView(locale);
-        button.set({ label: Drupal.t('Check accessibility'), icon: ICON, tooltip: true });
+        button.set({
+          label: Drupal.t('Check accessibility'),
+          icon: ICON,
+          tooltip: true,
+        });
         this.listenTo(button, 'execute', () => openDialog(editor, config));
         return button;
       });

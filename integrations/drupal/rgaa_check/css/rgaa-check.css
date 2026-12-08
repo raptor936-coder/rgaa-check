@@ -1,35 +1,35 @@
 /* RGAA checker modal dialog. */
 .rgaa-check-dialog {
+  display: flex;
+  flex-direction: column;
   width: min(1280px, 96vw);
-  height: 92vh;
   max-width: none;
+  height: 92vh;
   max-height: none;
   padding: 0;
   border: 0;
   border-radius: 8px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
-  display: flex;
-  flex-direction: column;
+  box-shadow: 0 10px 40px rgb(0, 0, 0, 0.35);
 }
 .rgaa-check-dialog:not([open]) {
   display: none;
 }
 .rgaa-check-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.55);
+  background: rgb(0, 0, 0, 0.55);
 }
 .rgaa-check-dialog__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
   padding: 0.5rem 1rem;
-  background: #2456a6;
   color: #fff;
+  background: #2456a6;
+  gap: 1rem;
 }
 .rgaa-check-dialog__title {
   margin: 0;
-  font-size: 1.1rem;
   color: inherit;
+  font-size: 1.1rem;
 }
 .rgaa-check-dialog__close.button {
   margin: 0;

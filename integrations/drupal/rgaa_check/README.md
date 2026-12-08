@@ -19,8 +19,7 @@ For a full description of the module, visit the
 Submit bug reports and feature suggestions, or track changes in the
 [issue queue](https://www.drupal.org/project/issues/rgaa_check).
 
-Une version française de ce document est disponible :
-[README.fr.md](README.fr.md).
+A French version of this document is available: [README.fr.md](README.fr.md).
 
 
 ## Table of contents
