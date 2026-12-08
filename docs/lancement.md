@@ -10,63 +10,9 @@ Le serveur Fastify sert l'interface compilée (`packages/web/dist`) et l'API d'a
 
 Contrôle de santé : `GET /api/health` → `{"ok":true,"name":"RGAA ESIEE-IT","version":"0.1.0"}`.
 
-## Séance de test sur le réseau local
+## Plusieurs utilisateurs derrière une même adresse IP
 
-Pour faire essayer l'outil à quelques personnes avant son installation sur un serveur, un poste peut le servir aux autres postes du même réseau, le temps de la séance.
-
-1. Compilez l'interface si ce n'est pas fait (`npm run build`), puis lancez l'outil en écoutant sur le réseau :
-
-   ```bash
-   HOST=0.0.0.0 npm start
-   ```
-
-2. Trouvez l'adresse du poste (macOS, Wi-Fi ou Ethernet principal) :
-
-   ```bash
-   ipconfig getifaddr en0
-   ```
-
-3. Les testeurs ouvrent `http://<cette adresse>:8787` dans leur navigateur. Si macOS demande d'accepter les connexions entrantes pour `node`, acceptez.
-4. À la fin de la séance, arrêtez l'outil (Ctrl+C dans le Terminal).
-
-Points d'attention :
-
-- Pendant la séance, tout poste du réseau peut utiliser l'outil, y compris l'analyse d'URL. Les protections restent actives (adresses internes refusées, limites de débit et de volume), mais n'utilisez pas ce mode sur un réseau public et ne le laissez pas tourner.
-- Le trafic est en `http` : les contenus collés ne quittent pas le navigateur du testeur, mais les adresses analysées circulent en clair sur le réseau.
-- Chaque testeur garde ses analyses dans son propre navigateur.
-- Le bouton CKEditor (module Drupal) n'est pas utilisable dans ce mode : il faut l'outil en HTTPS.
-- L'outil fonctionne sur une adresse `http` autre que `localhost` (contexte « non sécurisé ») : `E2E_HOST=<adresse> npm run test:e2e` le vérifie.
-
-## Séance de test avec des personnes extérieures (lien temporaire)
-
-Pour des testeurs hors du réseau de l'école, un tunnel (par exemple Cloudflare Tunnel) donne à l'outil une adresse publique en `https://`, le temps de la séance. Vérifiez d'abord que la charte informatique de l'école l'autorise.
-
-1. Lancez l'outil **sur l'adresse locale uniquement**, avec un mot de passe d'accès :
-
-   ```bash
-   HOST=127.0.0.1 TRUST_PROXY=1 RGAA_ACCESS_PASSWORD='<mot de passe long>' npm start
-   ```
-
-2. Dans un autre terminal, ouvrez le tunnel ; il affiche l'adresse publique (`https://….trycloudflare.com`) :
-
-   ```bash
-   cloudflared tunnel --url http://127.0.0.1:8787
-   ```
-
-   Autre possibilité, sans rien installer ni créer de compte : un tunnel SSH vers localhost.run, qui affiche une adresse en `https://….lhr.life`. Ce service n'envoie pas `X-Forwarded-Proto` : lancez alors l'outil avec `RGAA_FORCE_HTTPS=1` en plus. Son offre gratuite est ralentie quand le service est chargé, et son adresse change de temps en temps.
-
-   ```bash
-   ssh -T -o ServerAliveInterval=30 -R 80:127.0.0.1:8787 nokey@localhost.run
-   ```
-
-3. Envoyez l'adresse aux testeurs, et l'identifiant (`testeur`) avec le mot de passe par un autre canal.
-4. À la fin de la séance, arrêtez le tunnel puis l'outil (Ctrl+C) : l'adresse cesse de fonctionner.
-
-`HOST=127.0.0.1` est important : l'outil n'est alors joignable que par le tunnel, et `TRUST_PROXY=1` ne peut pas être détourné depuis le réseau local. Le bouton CKEditor peut être essayé dans ce mode (adresse HTTPS), à condition d'ajouter l'adresse du site Drupal à `RGAA_DRUPAL_ORIGINS`.
-
-### Plusieurs testeurs derrière une même adresse IP
-
-Dans les locaux d'une école, tous les postes sortent souvent sur Internet par la même adresse IP : les limites « par adresse IP » sont alors partagées par tout le monde. Pour une séance à plusieurs, relevez-les, par exemple :
+Dans une entreprise ou une école, tous les postes sortent souvent sur Internet par la même adresse IP : les limites « par adresse IP » sont alors partagées par tout le monde. Si plusieurs personnes utilisent l'outil en même temps, relevez-les, par exemple :
 
 ```ini
 RGAA_MAX_CONCURRENT=4

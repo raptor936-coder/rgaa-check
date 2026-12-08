@@ -26,7 +26,11 @@ Rapports : HTML autonome, JSON, PDF (via l'impression du navigateur). Historique
 Prérequis : **Node.js 22.18 ou plus récent** (24 recommandé, voir `.nvmrc`).
 
 ```bash
-npm install
+git clone https://github.com/raptor936-coder/rgaa-check.git
+```
+
+```bash
+cd rgaa-check && npm install
 ```
 
 ```bash
@@ -71,7 +75,6 @@ Développement (rechargement à chaud) : `npm run dev:server` dans un terminal, 
 ## Documentation
 
 - [Installation](docs/installation.md)
-- [Mise à disposition sur le réseau de l'école](docs/deploiement.md)
 - [Module Drupal (bouton CKEditor)](integrations/drupal/rgaa_check/README.md)
 - [Lancement et configuration](docs/lancement.md)
 - [Guide d'utilisation](docs/utilisation.md)

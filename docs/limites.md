@@ -30,4 +30,4 @@
 4. **Exploration plus profonde** du site (plusieurs niveaux de liens) et analyse programmée (par exemple chaque semaine) avec comparaison dans le temps.
 5. **RGAA 5** dès sa publication officielle : le référentiel est un fichier de données régénérable (`scripts/build-referentiel.mjs`).
 6. **Assistance par IA (facultative)** : suggestions d'alternatives d'images, uniquement avec le consentement explicite de l'utilisateur, en dehors des contrôles essentiels, et sans service payant imposé.
-7. Historique partagé (serveur) avec authentification de l'école, si le besoin d'un suivi collectif se confirme.
+7. Historique partagé (serveur) avec authentification, si le besoin d'un suivi collectif se confirme.

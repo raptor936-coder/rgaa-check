@@ -1,6 +1,6 @@
-# RGAA ESIEE-IT – image pour un hébergement interne.
-# Construction : docker build -t rgaa-esiee-it .
-# Lancement   : docker run --rm -p 8787:8787 --init --ipc=host rgaa-esiee-it
+# RGAA Check – image Docker de l'outil d'analyse.
+# Construction : docker build -t rgaa-check .
+# Lancement   : docker run --rm -p 8787:8787 --init --ipc=host rgaa-check
 
 # 1) Compilation de l'application web
 FROM node:24-bookworm-slim AS build

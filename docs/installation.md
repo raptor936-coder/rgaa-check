@@ -11,14 +11,16 @@
 
 Développé et testé avec Node.js 26.13.1, npm 11.20.0, sous macOS.
 
-## Installation locale
+## Installation depuis GitHub
+
+Le code source est publié sur [github.com/raptor936-coder/rgaa-check](https://github.com/raptor936-coder/rgaa-check).
 
 ```bash
-git clone <adresse-du-dépôt> rgaa-esiee-it
+git clone https://github.com/raptor936-coder/rgaa-check.git
 ```
 
 ```bash
-cd rgaa-esiee-it && npm install
+cd rgaa-check && npm install
 ```
 
 Navigateur utilisé par le serveur pour l'analyse d'URL :
@@ -51,25 +53,33 @@ Vérification :
 npm run typecheck && npm test
 ```
 
-## Installation avec Docker (hébergement interne)
+Lancement :
+
+```bash
+npm start
+```
+
+L'outil est alors disponible sur http://127.0.0.1:8787. Pour le relier à Drupal, installez le module [RGAA Check](https://www.drupal.org/project/rgaa_check) et indiquez l'adresse de l'outil dans ses réglages (le bouton CKEditor exige une adresse en HTTPS, sauf pour `localhost`).
+
+## Installation avec Docker
 
 Le `Dockerfile` construit l'interface, installe Chromium et lance le serveur avec un utilisateur sans privilèges.
 
-> Le Dockerfile n'a **pas pu être testé** sur le poste de développement (Docker n'y est pas installé). Faites-le valider sur le serveur cible avant toute mise en service.
+> Le Dockerfile n'a **pas encore été testé** par l'auteur : validez-le sur votre serveur avant toute mise en service.
 
 ```bash
-docker build -t rgaa-esiee-it .
+docker build -t rgaa-check .
 ```
 
 ```bash
-docker run --rm -p 8787:8787 --init --ipc=host rgaa-esiee-it
+docker run --rm -p 8787:8787 --init --ipc=host rgaa-check
 ```
 
 `--init` arrête proprement les processus Chromium et `--ipc=host` évite les plantages de Chromium liés à la mémoire partagée.
 
 ## Mise derrière un reverse proxy (HTTPS)
 
-En production, placez le service derrière le reverse proxy de l'école (nginx, Apache, Traefik), en HTTPS, et **réservez-le au réseau interne ou à des utilisateurs authentifiés** : l'analyse d'URL consomme des ressources serveur. Définissez `TRUST_PROXY=1` pour que l'adresse du client et le protocole (`X-Forwarded-*`) soient pris en compte (limitation de débit, en-têtes de sécurité).
+En production, placez le service derrière un reverse proxy (nginx, Apache, Traefik), en HTTPS, et **réservez-le à votre réseau ou à des utilisateurs authentifiés** : l'analyse d'URL consomme des ressources serveur. Définissez `TRUST_PROXY=1` pour que l'adresse du client et le protocole (`X-Forwarded-*`) soient pris en compte (limitation de débit, en-têtes de sécurité).
 
 Exemple nginx :
 
@@ -85,4 +95,4 @@ location / {
 
 Le nom d'hôte transmis (`Host`) doit être celui utilisé par les navigateurs : il sert à construire la politique de sécurité (CSP) de la page d'analyse isolée.
 
-Aucun déploiement public n'a été effectué : le choix de l'hébergement et sa mise en ligne restent à décider.
+Pour autoriser un site Drupal à afficher l'outil (bouton CKEditor), ajoutez son adresse à `RGAA_DRUPAL_ORIGINS` (voir [Lancement et configuration](lancement.md)).
