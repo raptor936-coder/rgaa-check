@@ -1,17 +1,21 @@
+import { STATIC } from '../lib/mode.ts';
+
 export function Home() {
   return (
     <div className="space-y-8">
       <section className="rounded-2xl bg-fond border border-bord p-6 sm:p-10">
         <h1 className="text-3xl sm:text-4xl font-extrabold text-bleu">RGAA Check</h1>
         <p className="mt-3 max-w-3xl text-lg">
-          Contrôlez l’accessibilité de vos contenus avant publication sur le site ESIEE-IT. L’outil applique des contrôles automatisés rattachés au RGAA 4.1.2, liste les points à vérifier vous-même et
+          Contrôlez l’accessibilité de vos contenus avant publication. L’outil applique des contrôles automatisés rattachés au RGAA 4.1.2, liste les points à vérifier vous-même et
           propose des corrections prudentes du code HTML, sans jamais modifier votre version d’origine.
         </p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-3 max-w-5xl">
+        <div className={`mt-6 grid gap-4 max-w-5xl ${STATIC ? 'sm:grid-cols-1 max-w-md' : 'sm:grid-cols-3'}`}>
           <a href="#/html" className="card p-5 no-underline hover:border-bleu hover:shadow-md block">
             <span className="block text-xl font-bold text-bleu">Analyser du HTML</span>
             <span className="block mt-1">Collez le code source d’un contenu CKEditor (bouton « Source ») ou chargez un fichier .html.</span>
           </a>
+          {!STATIC && (
+          <>
           <a href="#/url" className="card p-5 no-underline hover:border-bleu hover:shadow-md block">
             <span className="block text-xl font-bold text-bleu">Analyser une URL</span>
             <span className="block mt-1">Saisissez l’adresse d’une page publique : elle est chargée par un navigateur sur le serveur puis analysée.</span>
@@ -20,6 +24,8 @@ export function Home() {
             <span className="block text-xl font-bold text-bleu">Analyser un site</span>
             <span className="block mt-1">Analysez plusieurs pages en une fois (plan du site, liens d’une page ou liste d’adresses) et obtenez un rapport consolidé.</span>
           </a>
+          </>
+          )}
         </div>
       </section>
       <section className="grid gap-6 md:grid-cols-3">

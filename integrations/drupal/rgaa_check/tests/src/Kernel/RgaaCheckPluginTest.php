@@ -109,6 +109,13 @@ class RgaaCheckPluginTest extends KernelTestBase {
       'textColor' => '#1f2937',
       'backgroundColor' => '#fff',
     ], $config['config']['rgaaCheck']);
+
+    // A checker published in a folder keeps its path.
+    $this->config('rgaa_check.settings')
+      ->set('tool_url', 'https://example.github.io/rgaa-check/')
+      ->save();
+    $config = $this->pluginManager->getCKEditor5PluginConfig($this->editor);
+    $this->assertSame('https://example.github.io/rgaa-check', $config['config']['rgaaCheck']['toolUrl']);
   }
 
   /**

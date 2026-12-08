@@ -32,8 +32,8 @@ msgstr "Le bouton <em>Vérifier l'accessibilité</em> de CKEditor 5 ouvre l'outi
 msgid "Checker address"
 msgstr "Adresse de l'outil RGAA"
 
-msgid "For example https://rgaa.example.org. On the checker side, the address of this site (@origin) must be allowed in the RGAA_DRUPAL_ORIGINS variable, or the variable must be set to *."
-msgstr "Exemple : https://rgaa.example.org. Côté outil, l'adresse de ce site (@origin) doit être autorisée dans la variable RGAA_DRUPAL_ORIGINS, ou la variable doit valoir *."
+msgid "For example https://raptor936-coder.github.io/rgaa-check (online version, usable by any site) or the address of your own installation, such as https://rgaa.example.org. For your own installation, the address of this site (@origin) must be allowed in the RGAA_DRUPAL_ORIGINS variable, or the variable must be set to *."
+msgstr "Exemple : https://raptor936-coder.github.io/rgaa-check (version en ligne, utilisable par tous les sites) ou l'adresse de votre propre installation, comme https://rgaa.example.org. Pour votre propre installation, l'adresse de ce site (@origin) doit être autorisée dans la variable RGAA_DRUPAL_ORIGINS, ou la variable doit valoir *."
 
 msgid "Theme colors (contrast)"
 msgstr "Couleurs du thème (contrastes)"
@@ -50,8 +50,8 @@ msgstr "Couleur de fond par défaut"
 msgid "The checker address must start with https:// (http:// is only accepted for localhost)."
 msgstr "L'adresse de l'outil doit commencer par https:// (http:// est accepté uniquement pour localhost)."
 
-msgid "Enter only the address of the checker site, without a path (for example https://rgaa.example.org)."
-msgstr "Indiquez seulement l'adresse du site de l'outil, sans chemin (ex. https://rgaa.example.org)."
+msgid "Enter the address of the checker without a query string or fragment (for example https://rgaa.example.org or https://example.github.io/rgaa-check)."
+msgstr "Indiquez l'adresse de l'outil sans paramètres ni ancre (ex. https://rgaa.example.org ou https://example.github.io/rgaa-check)."
 
 msgid "Invalid color: use the hexadecimal format #rrggbb (for example #1f2937)."
 msgstr "Couleur invalide : utilisez le format hexadécimal #rrggbb (ex. #1f2937)."

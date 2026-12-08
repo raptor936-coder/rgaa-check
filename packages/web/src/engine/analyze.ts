@@ -10,7 +10,8 @@ let locale: Promise<unknown> | null = null;
 /** Traduction française d'axe-core, chargée à la première analyse et transmise à l'iframe. */
 const loadLocale = () => (locale ??= import('axe-core/locales/fr.json').then((m) => m.default));
 
-const FRAME_URL = () => `${location.origin}/sandbox/frame.html?v=${__AXE_VERSION__}`;
+// Relative à l'adresse de l'application : fonctionne à la racine (serveur) comme dans un sous-dossier (GitHub Pages).
+const FRAME_URL = () => new URL(`sandbox/frame.html?v=${__AXE_VERSION__}`, document.baseURI).href;
 
 const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
 

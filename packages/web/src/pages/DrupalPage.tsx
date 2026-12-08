@@ -7,6 +7,7 @@ import { newId, saveAnalysis } from '../engine/db.ts';
 import { isEmbedded, setEmbedOrigin } from '../lib/embed.ts';
 import { MAX_HTML_BYTES } from '../lib/files.ts';
 import { navigate } from '../lib/router.ts';
+import { STATIC } from '../lib/mode.ts';
 import { announce } from '../lib/announce.ts';
 
 const COLOR = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
@@ -55,8 +56,9 @@ export function DrupalPage() {
       }
     }
     window.addEventListener('message', onMessage);
-    fetch('/api/config')
-      .then((r) => (r.ok ? r.json() : { drupalOrigins: [] }))
+    // Version statique : aucun serveur pour fixer la liste des sites autorisés, tout site Drupal peut
+    // afficher l'outil (« * »). Le contenu reste dans le navigateur et ne revient qu'au site qui l'a envoyé.
+    (STATIC ? Promise.resolve({ drupalOrigins: ['*'] }) : fetch('/api/config').then((r) => (r.ok ? r.json() : { drupalOrigins: [] })))
       .catch(() => ({ drupalOrigins: [] }))
       .then((c: { drupalOrigins?: string[] }) => {
         origins = c.drupalOrigins ?? [];

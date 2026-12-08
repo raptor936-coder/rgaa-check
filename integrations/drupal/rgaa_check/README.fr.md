@@ -5,7 +5,7 @@
 Ajoute à CKEditor 5 un bouton **« Vérifier l'accessibilité »**. Le bouton ouvre l'outil RGAA dans une fenêtre, sur le contenu en cours de rédaction. Après les corrections, le code corrigé peut être renvoyé dans l'éditeur.
 
 - Compatible Drupal 10.3 et 11. Testé avec Drupal 11.4.14 (PHP 8.5), sous Chromium et Firefox.
-- **Outil d'analyse requis** : une application web séparée (Node.js), à héberger vous-même. Code source et installation : [github.com/raptor936-coder/rgaa-check](https://github.com/raptor936-coder/rgaa-check) (AGPL-3.0 ou ultérieure).
+- **Outil d'analyse requis** : la version en ligne, prête à l'emploi, `https://raptor936-coder.github.io/rgaa-check` (site statique hébergé sur GitHub Pages, l'analyse se fait dans le navigateur du rédacteur), ou votre propre installation (Node.js), qui permet aussi l'analyse d'URL et de site. Code source et installation : [github.com/raptor936-coder/rgaa-check](https://github.com/raptor936-coder/rgaa-check) (AGPL-3.0 ou ultérieure).
 - Aucune dépendance et aucune étape de compilation : le plugin utilise les paquets CKEditor 5 fournis par Drupal.
 - **Confidentialité** : l'analyse se fait dans le navigateur du rédacteur. Le contenu passe de la page Drupal à l'outil par `postMessage`, sans être envoyé à aucun serveur.
 
@@ -19,18 +19,18 @@ Ajoute à CKEditor 5 un bouton **« Vérifier l'accessibilité »**. Le bouton o
 Sécurité des échanges :
 
 - Drupal n'accepte que les messages de sa propre fenêtre d'outil, venant de l'adresse configurée.
-- L'outil n'accepte que les messages de la page qui l'affiche, et seulement si son adresse figure dans `RGAA_DRUPAL_ORIGINS`.
-- L'outil ne peut être affiché que dans les sites listés (en-tête CSP `frame-ancestors`), ou dans n'importe quel site avec `*`. Dans ce cas, un site quelconque peut afficher l'outil, lui envoyer un contenu et recevoir le code corrigé si le rédacteur clique sur « Renvoyer » : rien d'autre ne lui est transmis (l'historique de l'outil n'est pas partagé avec le site).
+- L'outil n'accepte que les messages de la page qui l'affiche, et seulement si son adresse figure dans `RGAA_DRUPAL_ORIGINS` (tous les sites pour la version en ligne).
+- L'outil ne peut être affiché que dans les sites listés (en-tête CSP `frame-ancestors`), ou dans n'importe quel site avec `*`. Dans ce cas, un site quelconque peut afficher l'outil, lui envoyer un contenu et recevoir le code corrigé si le rédacteur clique sur « Renvoyer » : rien d'autre ne lui est transmis (l'historique de l'outil n'est pas partagé avec le site). C'est le cas de la version en ligne.
 
 ## Installation
 
 1. Copiez le dossier `rgaa_check` dans `web/modules/custom/` (ou installez l'archive `rgaa_check.zip` produite par `npm run package:drupal`).
 2. Activez le module : **Extensions**, ou `drush en rgaa_check`.
 3. Ouvrez **Configuration > Rédaction de contenu > RGAA Check** (`/admin/config/content/rgaa-check`) :
-   - **Adresse de l'outil** : par exemple `https://rgaa.example.org`. HTTPS est obligatoire, sauf pour `localhost`.
+   - **Adresse de l'outil** : `https://raptor936-coder.github.io/rgaa-check` pour la version en ligne, ou l'adresse de votre installation, par exemple `https://rgaa.example.org`. HTTPS est obligatoire, sauf pour `localhost`.
    - **Couleurs du thème** (facultatif) : couleur du texte et du fond par défaut du thème. Elles servent à calculer les contrastes.
 4. Ouvrez **Configuration > Rédaction de contenu > Formats de texte et éditeurs**. Pour chaque format concerné (Basic HTML, Full HTML…), faites glisser le bouton **Vérifier l'accessibilité** dans la barre d'outils active, puis enregistrez.
-5. Côté outil, autorisez ce site Drupal. Sur le serveur de l'outil, définissez la variable `RGAA_DRUPAL_ORIGINS` avec l'adresse exacte du site (schéma et nom, sans chemin), par exemple :
+5. Avec votre propre installation seulement (la version en ligne accepte tous les sites), autorisez ce site Drupal côté outil. Sur le serveur de l'outil, définissez la variable `RGAA_DRUPAL_ORIGINS` avec l'adresse exacte du site (schéma et nom, sans chemin), par exemple :
 
    ```bash
    RGAA_DRUPAL_ORIGINS=https://www.example.org,https://recette.example.org

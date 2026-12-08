@@ -11,6 +11,10 @@
 
 Développé et testé avec Node.js 26.13.1, npm 11.20.0, sous macOS.
 
+## Sans installation
+
+La version en ligne, https://raptor936-coder.github.io/rgaa-check/, permet l'analyse de code HTML et l'utilisation du bouton CKEditor sans rien installer. Installez l'outil pour disposer aussi de l'analyse d'URL et de l'analyse de site.
+
 ## Installation depuis GitHub
 
 Le code source est publié sur [github.com/raptor936-coder/rgaa-check](https://github.com/raptor936-coder/rgaa-check).
@@ -76,6 +80,16 @@ docker run --rm -p 8787:8787 --init --ipc=host rgaa-check
 ```
 
 `--init` arrête proprement les processus Chromium et `--ipc=host` évite les plantages de Chromium liés à la mémoire partagée.
+
+## Version statique (sans serveur)
+
+Pour publier votre propre version statique (GitHub Pages, ou tout hébergement de fichiers en HTTPS), compilez-la avec son adresse publique :
+
+```bash
+RGAA_PUBLIC_URL=https://exemple.github.io/rgaa-check/ npm run build:static
+```
+
+Publiez ensuite le contenu de `packages/web/dist`. Cette version ne propose ni l'analyse d'URL ni l'analyse de site, et tout site Drupal peut l'afficher (bouton CKEditor). Sans en-têtes HTTP, la politique de sécurité de la page d'analyse isolée est placée dans une balise `<meta>`, et l'isolement repose sur l'attribut `sandbox` de l'iframe.
 
 ## Mise derrière un reverse proxy (HTTPS)
 

@@ -21,6 +21,12 @@ Corrections : **conservatrices**, une par une (Accepter / Ignorer), comparaison 
 
 Rapports : HTML autonome, JSON, PDF (via l'impression du navigateur). Historique local (IndexedDB, sur le poste).
 
+## Version en ligne
+
+**https://raptor936-coder.github.io/rgaa-check/** : analyse de code HTML et bouton CKEditor du module Drupal, sans rien installer. C'est un site statique hébergé sur GitHub Pages : l'analyse se fait entièrement dans votre navigateur et aucun contenu n'est envoyé à un serveur. Il est republié automatiquement à chaque modification de la branche `main` (workflow `.github/workflows/pages.yml`).
+
+L'analyse d'URL et l'analyse de site demandent un serveur (Chromium) : elles ne sont disponibles qu'avec une installation de l'outil, décrite ci-dessous.
+
 ## Démarrage rapide
 
 Prérequis : **Node.js 22.18 ou plus récent** (24 recommandé, voir `.nvmrc`).
@@ -56,10 +62,12 @@ Développement (rechargement à chaud) : `npm run dev:server` dans un terminal, 
 | `npm run dev` | Interface en développement (Vite, port 5173, `/api` relayé vers 8787) |
 | `npm run dev:server` | Serveur d'analyse d'URL en développement (port 8787) |
 | `npm run build` | Compilation de l'interface dans `packages/web/dist` |
+| `npm run build:static` | Compilation de la version statique, sans analyse d'URL ni de site (définir `RGAA_PUBLIC_URL`, ex. `https://exemple.github.io/rgaa-check/`) |
 | `npm start` | Serveur de production : API + interface compilée (port 8787) |
 | `npm run typecheck` | Vérification TypeScript des trois paquets |
 | `npm test` | Tests unitaires et d'intégration (Vitest + Chromium) |
 | `npm run test:e2e` | Tests de bout en bout (Playwright : Chromium, Firefox, WebKit) |
+| `npm run test:static` | Tests de bout en bout de la version statique (sous-dossier, isolement, intégration Drupal) |
 | `npm run test:drupal` | Test du module Drupal contre un Drupal de test |
 | `npm run package:drupal` | Archive installable du module Drupal (`dist/rgaa_check.zip`) |
 

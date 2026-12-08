@@ -35,11 +35,14 @@ A French version of this document is available: [README.fr.md](README.fr.md).
 ## Requirements
 
 - Drupal 10.3 or 11, with the CKEditor 5 core module.
-- An RGAA checker that the editors' browsers can reach over HTTPS. The checker
-  is a separate web application (Node.js), which you host yourself or use as
-  a service. Its address is set on the module settings page.
-  Source code and installation instructions:
-  [github.com/raptor936-coder/rgaa-check](https://github.com/raptor936-coder/rgaa-check) (AGPL-3.0-or-later).
+- An RGAA checker that the editors' browsers can reach over HTTPS. Its address
+  is set on the module settings page. Two options:
+  - the online version, ready to use:
+    `https://raptor936-coder.github.io/rgaa-check` (static site hosted on
+    GitHub Pages; the content is checked in the editor's browser);
+  - your own installation of the checker (Node.js), which also offers URL and
+    whole-site checks. Source code and installation instructions:
+    [github.com/raptor936-coder/rgaa-check](https://github.com/raptor936-coder/rgaa-check) (AGPL-3.0-or-later).
 
 
 ## Installation
@@ -61,17 +64,19 @@ when the French language is enabled.
 
 1. Go to **Configuration > Content authoring > RGAA Check**
    (`/admin/config/content/rgaa-check`) and set:
-   - **Checker address**, for example `https://rgaa.example.org`. HTTPS is
-     required, except for `localhost`.
+   - **Checker address**: `https://raptor936-coder.github.io/rgaa-check` for
+     the online version, or the address of your own installation, for example
+     `https://rgaa.example.org`. HTTPS is required, except for `localhost`.
    - **Theme colors** (optional): default text and background colors of the
      front-end theme, used to compute the contrast of text without an explicit
      color.
 2. Go to **Configuration > Content authoring > Text formats and editors**. For
    each text format, drag the **Check accessibility** button into the active
    toolbar and save.
-3. On the checker side, allow this Drupal site: set the `RGAA_DRUPAL_ORIGINS`
-   variable to the exact origin of the site (scheme and host, without a path),
-   for example `https://www.example.org`, or to `*` to accept any site.
+3. With your own installation only, allow this Drupal site on the checker
+   side: set the `RGAA_DRUPAL_ORIGINS` variable to the exact origin of the site
+   (scheme and host, without a path), for example `https://www.example.org`,
+   or to `*` to accept any site. The online version accepts any site.
 
 Permission: **Administer RGAA Check** (`administer rgaa_check`) for the
 settings page. The button is available to everyone who can use the text
@@ -83,9 +88,12 @@ format.
 - Drupal only handles messages that come from its own checker dialog and from
   the configured checker address.
 - The checker only handles messages from the page that displays it, and only
-  if its origin is allowed (`RGAA_DRUPAL_ORIGINS`).
-- The checker can only be displayed by the allowed sites (CSP
-  `frame-ancestors`).
+  if its origin is allowed (`RGAA_DRUPAL_ORIGINS`; any site for the online
+  version).
+- With your own installation, the checker can only be displayed by the allowed
+  sites (CSP `frame-ancestors`). The online version can be displayed by any
+  site: a site only receives the corrected code of the content it sent, when
+  the editor clicks "Send back"; the checker history is never shared.
 - The corrected code is placed in the editor only after a confirmation, and
   CKEditor still applies the text format filters.
 

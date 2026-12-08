@@ -8,6 +8,24 @@ import tailwindcss from '@tailwindcss/vite';
 
 const require = createRequire(import.meta.url);
 
+/** Adresse publique de la version statique (ex. https://exemple.github.io/rgaa-check/), avec la barre finale. */
+const PUBLIC_URL = process.env.RGAA_PUBLIC_URL ? process.env.RGAA_PUBLIC_URL.replace(/\/*$/, '/') : '';
+if (PUBLIC_URL && !/^https?:\/\/[a-z0-9.-]+(:\d+)?\/([\w.-]+\/)*$/i.test(PUBLIC_URL)) throw new Error(`RGAA_PUBLIC_URL invalide : ${PUBLIC_URL}`);
+
+/** Même politique que l'en-tête du serveur, sans les directives impossibles dans une balise <meta> (sandbox, frame-ancestors). */
+function staticFrameCsp(url: string): string {
+  const csp = [
+    "default-src 'none'",
+    `script-src ${url}sandbox/axe.min.js ${url}sandbox/runner.js 'unsafe-eval'`,
+    "style-src 'unsafe-inline'",
+    'img-src data:',
+    'font-src data:',
+    "form-action 'none'",
+    "base-uri 'none'",
+  ].join('; ');
+  return `<meta http-equiv="Content-Security-Policy" content="${csp}">`;
+}
+
 /**
  * Page d'analyse isolée (/sandbox/frame.html) et ses scripts (axe-core, script d'analyse).
  * En développement, la page est servie avec la même CSP qu'en production (sandbox allow-scripts).
@@ -33,12 +51,20 @@ function sandboxAssets(): Plugin {
       });
     },
     generateBundle() {
-      for (const [fileName, path] of Object.entries(files)) this.emitFile({ type: 'asset', fileName, source: readFileSync(path) });
+      for (const [fileName, path] of Object.entries(files)) {
+        let source: string | Buffer = readFileSync(path);
+        // Version statique (GitHub Pages) : pas d'en-tête HTTP possible, la politique de sécurité de la
+        // page isolée est placée dans une balise <meta> (l'isolement vient de l'attribut sandbox de l'iframe).
+        if (fileName.endsWith('.html') && PUBLIC_URL) source = source.toString('utf-8').replace('<meta charset="utf-8">', `<meta charset="utf-8">\n${staticFrameCsp(PUBLIC_URL)}`);
+        this.emitFile({ type: 'asset', fileName, source });
+      }
     },
   };
 }
 
 export default defineConfig({
+  // Chemin de l'application : « / » par défaut, sous-dossier pour GitHub Pages (déduit de RGAA_PUBLIC_URL).
+  base: PUBLIC_URL ? new URL(PUBLIC_URL).pathname : '/',
   plugins: [react(), tailwindcss(), sandboxAssets()],
   define: { __AXE_VERSION__: JSON.stringify(require('axe-core/package.json').version) },
   server: {

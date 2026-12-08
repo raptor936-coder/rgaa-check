@@ -40,7 +40,7 @@ class SettingsForm extends ConfigFormBase {
     $form['tool_url'] = [
       '#type' => 'url',
       '#title' => $this->t('Checker address'),
-      '#description' => $this->t('For example https://rgaa.example.org. On the checker side, the address of this site (@origin) must be allowed in the RGAA_DRUPAL_ORIGINS variable, or the variable must be set to *.', ['@origin' => $this->getRequest()->getSchemeAndHttpHost()]),
+      '#description' => $this->t('For example https://raptor936-coder.github.io/rgaa-check (online version, usable by any site) or the address of your own installation, such as https://rgaa.example.org. For your own installation, the address of this site (@origin) must be allowed in the RGAA_DRUPAL_ORIGINS variable, or the variable must be set to *.', ['@origin' => $this->getRequest()->getSchemeAndHttpHost()]),
       '#default_value' => $config->get('tool_url'),
       '#required' => TRUE,
     ];
@@ -80,8 +80,10 @@ class SettingsForm extends ConfigFormBase {
     if (!is_array($parts) || ($scheme !== 'https' && !($scheme === 'http' && $local))) {
       $form_state->setErrorByName('tool_url', $this->t('The checker address must start with https:// (http:// is only accepted for localhost).'));
     }
-    elseif ((!empty($parts['path']) && $parts['path'] !== '/') || !empty($parts['query']) || !empty($parts['fragment'])) {
-      $form_state->setErrorByName('tool_url', $this->t('Enter only the address of the checker site, without a path (for example https://rgaa.example.org).'));
+    // A path is allowed (checker published in a folder, such as GitHub Pages), a query string or a
+    // fragment is not: the module adds "/#/drupal" to this address.
+    elseif (isset($parts['query']) || isset($parts['fragment']) || !preg_match('@^(/(?!\.+(/|$))[A-Za-z0-9._~-]+)*/?$@', $parts['path'] ?? '')) {
+      $form_state->setErrorByName('tool_url', $this->t('Enter the address of the checker without a query string or fragment (for example https://rgaa.example.org or https://example.github.io/rgaa-check).'));
     }
     foreach (['text_color', 'background_color'] as $key) {
       $value = trim((string) $form_state->getValue($key));

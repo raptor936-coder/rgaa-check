@@ -15,10 +15,12 @@
     "dev": "npm run dev -w @rgaa/web",
     "dev:server": "npm run dev -w @rgaa/server",
     "build": "npm run build -w @rgaa/web",
+    "build:static": "VITE_RGAA_STATIC=1 npm run build -w @rgaa/web",
     "start": "npm run start -w @rgaa/server",
     "typecheck": "tsc -p packages/core && tsc -p packages/web && tsc -p packages/server",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:static": "playwright test -c e2e-static/playwright.config.ts",
     "test:drupal": "playwright test -c integrations/drupal/test/playwright.config.ts",
     "package:drupal": "mkdir -p dist && rm -f dist/rgaa_check.zip && cd integrations/drupal && zip -qr ../../dist/rgaa_check.zip rgaa_check -x '*.DS_Store' -x '*/._*' && echo 'dist/rgaa_check.zip'"
   },

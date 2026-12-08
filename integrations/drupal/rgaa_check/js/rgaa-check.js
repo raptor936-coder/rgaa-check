@@ -22,19 +22,23 @@
   let counter = 0;
 
   /**
-   * Returns the origin (scheme, host and port) of the checker.
+   * Returns the origin and the base address (with its path) of the checker.
    *
    * @param {string} url
-   *   The checker address.
+   *   The checker address, for example https://example.github.io/rgaa-check.
    *
-   * @return {string|null}
-   *   The origin, or null if the address is invalid.
+   * @return {{origin: string, base: string}|null}
+   *   The origin (scheme, host and port) and the address without a trailing
+   *   slash, or null if the address is invalid.
    */
-  function originOf(url) {
+  function checkerOf(url) {
     try {
       const u = new URL(url);
       return u.protocol === 'https:' || u.protocol === 'http:'
-        ? u.origin
+        ? {
+            origin: u.origin,
+            base: u.origin + u.pathname.replace(/\/+$/, ''),
+          }
         : null;
     } catch (e) {
       return null;
@@ -60,8 +64,8 @@
   }
 
   function openDialog(editor, config) {
-    const origin = originOf(config.toolUrl || '');
-    if (!origin) {
+    const checker = checkerOf(config.toolUrl || '');
+    if (!checker) {
       const msg = Drupal.t(
         'The RGAA checker address is not configured. An administrator must set it in Configuration > Content authoring > RGAA Check.',
       );
@@ -93,7 +97,8 @@
     frame.className = 'rgaa-check-dialog__frame';
     frame.title = Drupal.t('RGAA checker');
     frame.referrerPolicy = 'no-referrer';
-    frame.src = `${origin}/#/drupal`;
+    const { origin } = checker;
+    frame.src = `${checker.base}/#/drupal`;
     dialog.append(bar, frame);
 
     function onMessage(e) {

@@ -2,6 +2,8 @@ import { Suspense, lazy, useEffect, useRef } from 'react';
 import { useRoute, type Route } from './lib/router.ts';
 import { registerLiveRegion } from './lib/announce.ts';
 import { Home } from './pages/Home.tsx';
+import { STATIC } from './lib/mode.ts';
+import { ServerOnly } from './components/ServerOnly.tsx';
 // Les écrans lourds (éditeur, moteur d'analyse) sont chargés à la demande.
 const HtmlPage = lazy(() => import('./pages/HtmlPage.tsx').then((m) => ({ default: m.HtmlPage })));
 const UrlPage = lazy(() => import('./pages/UrlPage.tsx').then((m) => ({ default: m.UrlPage })));
@@ -11,13 +13,15 @@ const DrupalPage = lazy(() => import('./pages/DrupalPage.tsx').then((m) => ({ de
 const HistoryPage = lazy(() => import('./pages/HistoryPage.tsx').then((m) => ({ default: m.HistoryPage })));
 const AnalysisPage = lazy(() => import('./pages/AnalysisPage.tsx').then((m) => ({ default: m.AnalysisPage })));
 
-const NAV: { href: string; label: string; match: Route['name'][] }[] = [
+const ALL_NAV: { href: string; label: string; match: Route['name'][] }[] = [
   { href: '#/', label: 'Accueil', match: ['accueil'] },
   { href: '#/html', label: 'Analyser du HTML', match: ['html'] },
   { href: '#/url', label: 'Analyser une URL', match: ['url'] },
   { href: '#/site', label: 'Analyser un site', match: ['site'] },
   { href: '#/historique', label: 'Historique', match: ['historique', 'analyse', 'site-resultats'] },
 ];
+// Version statique : les analyses qui demandent un serveur ne sont pas proposées.
+const NAV = STATIC ? ALL_NAV.filter((n) => n.href !== '#/url' && n.href !== '#/site') : ALL_NAV;
 
 const TITLES: Record<Route['name'], string> = {
   accueil: 'Accueil',
@@ -102,8 +106,8 @@ export function App() {
         <Suspense fallback={<p role="status">Chargement…</p>}>
         {route.name === 'accueil' && <Home />}
         {route.name === 'html' && <HtmlPage />}
-        {route.name === 'url' && <UrlPage />}
-        {route.name === 'site' && <SitePage />}
+        {route.name === 'url' && (STATIC ? <ServerOnly title="Analyser une URL" /> : <UrlPage />)}
+        {route.name === 'site' && (STATIC ? <ServerOnly title="Analyser un site" /> : <SitePage />)}
         {route.name === 'drupal' && <DrupalPage />}
         {route.name === 'site-resultats' && <SiteReportPage id={route.id} />}
         {route.name === 'historique' && <HistoryPage />}

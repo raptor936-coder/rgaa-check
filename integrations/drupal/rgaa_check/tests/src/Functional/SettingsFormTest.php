@@ -72,10 +72,17 @@ class SettingsFormTest extends BrowserTestBase {
     $this->assertSession()->pageTextContains('The configuration options have been saved.');
     $this->assertSame('http://localhost:8787', $this->config('rgaa_check.settings')->get('tool_url'));
 
+    // A path is accepted (checker published in a folder, such as GitHub Pages).
+    $this->submitForm(['tool_url' => 'https://example.github.io/rgaa-check/'], 'Save configuration');
+    $this->assertSession()->pageTextContains('The configuration options have been saved.');
+    $this->assertSame('https://example.github.io/rgaa-check', $this->config('rgaa_check.settings')->get('tool_url'));
+
+    $this->submitForm(['tool_url' => 'http://localhost:8787'], 'Save configuration');
     $errors = [
       'http://rgaa.example.org' => 'The checker address must start with https://',
-      'https://rgaa.example.org/check' => 'Enter only the address of the checker site, without a path',
-      'https://rgaa.example.org/?a=1' => 'Enter only the address of the checker site, without a path',
+      'https://rgaa.example.org/?a=1' => 'Enter the address of the checker without a query string or fragment',
+      'https://rgaa.example.org/check#/drupal' => 'Enter the address of the checker without a query string or fragment',
+      'https://rgaa.example.org/a%20b' => 'Enter the address of the checker without a query string or fragment',
     ];
     foreach ($errors as $url => $message) {
       $this->submitForm(['tool_url' => $url], 'Save configuration');
