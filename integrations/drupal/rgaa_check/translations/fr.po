@@ -1,0 +1,102 @@
+# French translation of RGAA Check.
+msgid ""
+msgstr ""
+"Project-Id-Version: rgaa_check 1.0.x\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n>1);\n"
+
+msgid "About"
+msgstr "À propos"
+
+msgid "Configuration"
+msgstr "Configuration"
+
+msgid "RGAA Check adds a <em>Check accessibility</em> button to CKEditor 5. The button opens the RGAA checker in a dialog with the content being edited. The checker lists the accessibility problems found (French RGAA standard, based on WCAG), proposes corrections and can send the corrected code back to the editor."
+msgstr "RGAA Check ajoute à CKEditor 5 un bouton <em>Vérifier l'accessibilité</em>. Le bouton ouvre l'outil RGAA dans une fenêtre, avec le contenu en cours de rédaction. L'outil liste les problèmes d'accessibilité trouvés (référentiel RGAA, fondé sur les WCAG), propose des corrections et peut renvoyer le code corrigé dans l'éditeur."
+
+msgid "The content is checked in the editor’s browser: it is passed to the checker with postMessage and is not sent to any server."
+msgstr "Le contenu est vérifié dans le navigateur du rédacteur : il est transmis à l'outil par postMessage et n'est envoyé à aucun serveur."
+
+msgid "Set the checker address on the <a href=\":settings\">settings page</a>."
+msgstr "Renseignez l'adresse de l'outil dans la <a href=\":settings\">page de réglages</a>."
+
+msgid "Add the <em>Check accessibility</em> button to the toolbar of each text format on the <a href=\":formats\">Text formats and editors</a> page."
+msgstr "Ajoutez le bouton <em>Vérifier l'accessibilité</em> à la barre d'outils de chaque format de texte, dans la page <a href=\":formats\">Formats de texte et éditeurs</a>."
+
+msgid "The <em>Check accessibility</em> button of CKEditor 5 opens the RGAA checker in a dialog with the content being edited. The content is checked in the editor’s browser and is not sent to any server. Then add the button to the toolbar of the text formats (Configuration > Content authoring > Text formats and editors)."
+msgstr "Le bouton <em>Vérifier l'accessibilité</em> de CKEditor 5 ouvre l'outil RGAA dans une fenêtre, avec le contenu en cours de rédaction. Le contenu est vérifié dans le navigateur du rédacteur et n'est envoyé à aucun serveur. Ajoutez ensuite le bouton à la barre d'outils des formats de texte (Configuration > Rédaction de contenu > Formats de texte et éditeurs)."
+
+msgid "Checker address"
+msgstr "Adresse de l'outil RGAA"
+
+msgid "For example https://rgaa.example.org. On the checker side, the address of this site (@origin) must be allowed in the RGAA_DRUPAL_ORIGINS variable, or the variable must be set to *."
+msgstr "Exemple : https://rgaa.example.org. Côté outil, l'adresse de ce site (@origin) doit être autorisée dans la variable RGAA_DRUPAL_ORIGINS, ou la variable doit valoir *."
+
+msgid "Theme colors (contrast)"
+msgstr "Couleurs du thème (contrastes)"
+
+msgid "Colors inherited from the site theme, used to compute the contrast of text without an explicit color. Leave empty for black on white."
+msgstr "Couleurs héritées du thème du site, utilisées pour calculer le contraste des textes sans couleur explicite. Laissez vide pour noir sur blanc."
+
+msgid "Default text color"
+msgstr "Couleur du texte par défaut"
+
+msgid "Default background color"
+msgstr "Couleur de fond par défaut"
+
+msgid "The checker address must start with https:// (http:// is only accepted for localhost)."
+msgstr "L'adresse de l'outil doit commencer par https:// (http:// est accepté uniquement pour localhost)."
+
+msgid "Enter only the address of the checker site, without a path (for example https://rgaa.example.org)."
+msgstr "Indiquez seulement l'adresse du site de l'outil, sans chemin (ex. https://rgaa.example.org)."
+
+msgid "Invalid color: use the hexadecimal format #rrggbb (for example #1f2937)."
+msgstr "Couleur invalide : utilisez le format hexadécimal #rrggbb (ex. #1f2937)."
+
+msgid "Check the accessibility of content from CKEditor 5."
+msgstr "Vérification de l'accessibilité des contenus depuis CKEditor 5."
+
+msgid "Administer RGAA Check"
+msgstr "Configurer RGAA Check"
+
+msgid "Set the checker address and the theme colors used to compute contrast."
+msgstr "Adresse de l'outil et couleurs du thème utilisées pour les contrastes."
+
+msgid "Accessibility check (RGAA)"
+msgstr "Vérification de l'accessibilité (RGAA)"
+
+msgid "Check accessibility"
+msgstr "Vérifier l'accessibilité"
+
+msgid "The RGAA checker address is not configured. An administrator must set it in Configuration > Content authoring > RGAA Check."
+msgstr "L'adresse de l'outil RGAA n'est pas configurée. Un administrateur doit la renseigner dans Configuration > Rédaction de contenu > RGAA Check."
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "RGAA checker"
+msgstr "Outil RGAA"
+
+msgid "The content is too large to be checked (2 MB maximum)."
+msgstr "Le contenu est trop volumineux pour être vérifié (2 Mo au maximum)."
+
+msgid "The editor is read-only: the corrected code cannot be placed in it."
+msgstr "L'éditeur est en lecture seule : le code corrigé ne peut pas y être placé."
+
+msgid "Replace the editor content with the corrected code? You can undo with Ctrl+Z (Cmd+Z on Mac)."
+msgstr "Remplacer le contenu de l'éditeur par le code corrigé ? Vous pourrez annuler avec Ctrl+Z (Cmd+Z sur Mac)."
+
+msgid "The corrected code has been placed in the editor. Save the content to keep the corrections."
+msgstr "Le code corrigé a été placé dans l'éditeur. Enregistrez le contenu pour conserver les corrections."
+
+msgid "RGAA Check settings"
+msgstr "Réglages de RGAA Check"
+
+msgid "Theme text color"
+msgstr "Couleur du texte du thème"
+
+msgid "Theme background color"
+msgstr "Couleur de fond du thème"

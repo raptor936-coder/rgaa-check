@@ -1,0 +1,19 @@
+{
+  "name": "@rgaa/server",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.ts",
+    "start": "node src/index.ts"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "11.3.0",
+    "@fastify/static": "11.0.0",
+    "@rgaa/core": "*",
+    "fastify": "5.12.8",
+    "ipaddr.js": "2.5.0",
+    "playwright": "1.65.2"
+  }
+}

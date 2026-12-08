@@ -1,0 +1,31 @@
+{
+  "name": "rgaa-check",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "description": "RGAA ESIEE-IT — outil d'audit et d'aide à la correction de l'accessibilité (RGAA 4.1.2)",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @rgaa/web",
+    "dev:server": "npm run dev -w @rgaa/server",
+    "build": "npm run build -w @rgaa/web",
+    "start": "npm run start -w @rgaa/server",
+    "typecheck": "tsc -p packages/core && tsc -p packages/web && tsc -p packages/server",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:drupal": "playwright test -c integrations/drupal/test/playwright.config.ts",
+    "package:drupal": "mkdir -p dist && rm -f dist/rgaa_check.zip && cd integrations/drupal && zip -qr ../../dist/rgaa_check.zip rgaa_check -x '*.DS_Store' -x '*/._*' && echo 'dist/rgaa_check.zip'"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

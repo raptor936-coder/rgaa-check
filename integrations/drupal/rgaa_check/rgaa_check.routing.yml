@@ -1,0 +1,7 @@
+rgaa_check.settings:
+  path: '/admin/config/content/rgaa-check'
+  defaults:
+    _form: '\Drupal\rgaa_check\Form\SettingsForm'
+    _title: 'RGAA Check'
+  requirements:
+    _permission: 'administer rgaa_check'

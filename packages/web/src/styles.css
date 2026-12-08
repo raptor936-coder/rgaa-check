@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Identité visuelle ESIEE-IT */
+@theme {
+  --color-bleu: #2456A6;
+  --color-bleu-2: #3979C9;
+  --color-fond: #EEF4FC;
+  --color-bord: #DCE7F5;
+  --color-texte: #5b5b5b;
+  /* Texte secondaire plus foncé que #5b5b5b pour garder un contraste confortable sur fond bleuté. */
+  --color-texte-fort: #3d3d3d;
+  /* Couleurs de statut (toujours accompagnées d'un texte et d'une icône) */
+  --color-erreur: #b3261e;
+  --color-erreur-fond: #fdecea;
+  --color-alerte: #8a4b00;
+  --color-alerte-fond: #fff4e0;
+  --color-succes: #1d6b2f;
+  --color-succes-fond: #e8f5ea;
+  --color-neutre: #4a5568;
+  --color-neutre-fond: #f1f3f6;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html { color: var(--color-texte-fort); background: #fff; }
+body { font-family: var(--font-sans); line-height: 1.5; }
+
+/* Focus visible et contrasté sur tous les éléments interactifs */
+:focus-visible { outline: 3px solid var(--color-bleu); outline-offset: 2px; border-radius: 2px; }
+.cm-editor.cm-focused { outline: 3px solid var(--color-bleu) !important; outline-offset: 1px; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 50; background: #fff; color: var(--color-bleu); padding: 8px 12px; border: 2px solid var(--color-bleu); border-radius: 6px; font-weight: 600; }
+.skip-link:focus { top: 8px; }
+
+/* Boutons */
+.btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: .5rem; padding: .55rem 1rem; font-weight: 600; border: 2px solid transparent; cursor: pointer; text-decoration: none; line-height: 1.25; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.btn-primary { background: var(--color-bleu); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: #1b4688; }
+.btn-secondary { background: #fff; color: var(--color-bleu); border-color: var(--color-bleu); }
+.btn-secondary:hover:not(:disabled) { background: var(--color-fond); }
+.btn-ghost { background: transparent; color: var(--color-bleu); padding: .35rem .6rem; }
+.btn-ghost:hover:not(:disabled) { background: var(--color-fond); }
+.btn-sm { padding: .3rem .65rem; font-size: .875rem; }
+.btn-danger { background: #fff; color: var(--color-erreur); border-color: var(--color-erreur); }
+
+.card { background: #fff; border: 1px solid var(--color-bord); border-radius: .75rem; }
+.field { width: 100%; border: 1px solid #8fa6c4; border-radius: .5rem; padding: .5rem .75rem; background: #fff; color: #1f2937; }
+.label { font-weight: 600; color: var(--color-texte-fort); display: block; margin-bottom: .25rem; }
+
+/* Onglets (React Aria) */
+.tabs-list { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 2px solid var(--color-bord); }
+.tab { padding: .6rem 1rem; font-weight: 600; color: var(--color-texte-fort); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; outline: none; }
+.tab[data-selected] { color: var(--color-bleu); border-bottom-color: var(--color-bleu); }
+.tab[data-focus-visible] { outline: 3px solid var(--color-bleu); outline-offset: -3px; }
+.tab[data-hovered]:not([data-selected]) { background: var(--color-fond); }
+
+/* Éditeur et code */
+.cm-editor { font-size: 13px; border: 1px solid #8fa6c4; border-radius: .5rem; background: #fff; }
+.cm-scroller { font-family: var(--font-mono) !important; }
+.cm-merge-revert { display: none; }
+pre.snippet { font-family: var(--font-mono); font-size: .8rem; background: #f6f8fb; border: 1px solid var(--color-bord); border-radius: .5rem; padding: .5rem .75rem; white-space: pre-wrap; word-break: break-all; max-height: 12rem; overflow: auto; }
+.cm-rgaa-highlight { background: #ffe9a8; outline: 2px solid #b07a00; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

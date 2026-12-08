@@ -1,0 +1,20 @@
+# CKEditor 5 plugin written without a build step: it uses the CKEditor 5
+# packages exposed by Drupal core (CKEditor5.dll).
+ckeditor5:
+  version: 1.0.0
+  js:
+    js/rgaa-check.js: {}
+  css:
+    theme:
+      css/rgaa-check.css: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/ckeditor5
+
+# Button icon on the toolbar configuration screen.
+admin:
+  version: 1.0.0
+  css:
+    theme:
+      css/rgaa-check.admin.css: {}

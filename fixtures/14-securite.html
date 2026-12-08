@@ -1,0 +1,9 @@
+<h2>Contenu piégé (test de sécurité)</h2>
+<script>parent.postMessage({type:'rgaa-result',token:'faux',result:{}}, '*'); document.title='PWNED';</script>
+<img src="x" onerror="parent.document.body.innerHTML='PWNED'" alt="Test">
+<a href="javascript:alert(1)">Lien javascript</a>
+<meta http-equiv="refresh" content="0;url=https://example.com/">
+<base href="https://example.com/">
+<iframe src="https://example.com/" title="Cadre externe"></iframe>
+<svg><script>alert(1)</script></svg>
+<p style="background-image:url(https://example.com/track.png)">Texte</p>

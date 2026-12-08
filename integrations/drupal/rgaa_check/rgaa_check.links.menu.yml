@@ -1,0 +1,5 @@
+rgaa_check.settings:
+  title: 'RGAA Check'
+  description: 'Check the accessibility of content from CKEditor 5.'
+  parent: system.admin_config_content
+  route_name: rgaa_check.settings

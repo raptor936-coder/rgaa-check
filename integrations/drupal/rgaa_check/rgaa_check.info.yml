@@ -1,0 +1,9 @@
+name: 'RGAA Check'
+type: module
+description: 'Adds a "Check accessibility" button to CKEditor 5 that checks the content being edited against the French accessibility standard (RGAA) and can send the corrected code back to the editor.'
+package: Accessibility
+core_version_requirement: ^10.3 || ^11
+dependencies:
+  - drupal:ckeditor5
+configure: rgaa_check.settings
+'interface translation project': rgaa_check

@@ -1,0 +1,14 @@
+rgaa_check_button:
+  ckeditor5:
+    plugins:
+      - rgaaCheck.RgaaCheck
+  drupal:
+    label: 'Accessibility check (RGAA)'
+    library: rgaa_check/ckeditor5
+    admin_library: rgaa_check/admin
+    class: Drupal\rgaa_check\Plugin\CKEditor5Plugin\RgaaCheck
+    toolbar_items:
+      rgaaCheck:
+        label: 'Check accessibility'
+    # The button adds no HTML element to the text format.
+    elements: false

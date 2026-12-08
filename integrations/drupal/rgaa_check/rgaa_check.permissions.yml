@@ -1,0 +1,4 @@
+administer rgaa_check:
+  title: 'Administer RGAA Check'
+  description: 'Set the checker address and the theme colors used to compute contrast.'
+  restrict access: true
