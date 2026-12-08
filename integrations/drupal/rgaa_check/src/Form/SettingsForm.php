@@ -80,8 +80,9 @@ class SettingsForm extends ConfigFormBase {
     if (!is_array($parts) || ($scheme !== 'https' && !($scheme === 'http' && $local))) {
       $form_state->setErrorByName('tool_url', $this->t('The checker address must start with https:// (http:// is only accepted for localhost).'));
     }
-    // A path is allowed (checker published in a folder, such as GitHub Pages), a query string or a
-    // fragment is not: the module adds "/#/drupal" to this address.
+    // A path is allowed (checker published in a folder, such as GitHub
+    // Pages), a query string or a fragment is not: the module adds
+    // "/#/drupal" to this address.
     elseif (isset($parts['query']) || isset($parts['fragment']) || !preg_match('@^(/(?!\.+(/|$))[A-Za-z0-9._~-]+)*/?$@', $parts['path'] ?? '')) {
       $form_state->setErrorByName('tool_url', $this->t('Enter the address of the checker without a query string or fragment (for example https://rgaa.example.org or https://example.github.io/rgaa-check).'));
     }
