@@ -6,6 +6,8 @@ include:
       - '/includes/include.drupalci.main.yml'
       - '/includes/include.drupalci.variables.yml'
       - '/includes/include.drupalci.workflows.yml'
+  # Secret detection (GitLab): fails if a key, token or password is committed.
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
 
 variables:
   # French files are checked by people, not by the English spell checker.
