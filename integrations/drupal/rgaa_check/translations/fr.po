@@ -100,3 +100,15 @@ msgstr "Couleur du texte du thème"
 
 msgid "Theme background color"
 msgstr "Couleur de fond du thème"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Send back the corrected code"
+msgstr "Renvoyer le code corrigé"
+
+msgid "Replace the content"
+msgstr "Remplacer le contenu"
+
+msgid "Cancel"
+msgstr "Annuler"

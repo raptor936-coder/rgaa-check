@@ -18,6 +18,8 @@ Ajoute à CKEditor 5 un bouton **« Vérifier l'accessibilité »**. Le bouton o
 
 Sécurité des échanges :
 
+- Confiance : la page de l'outil s'exécute dans le navigateur des rédacteurs et reçoit le contenu qu'ils rédigent. En réglant l'adresse de l'outil, le propriétaire du site fait confiance à tout ce que cette origine publie, aujourd'hui et lors des mises à jour futures. Avec la version en ligne, c'est faire confiance à son site GitHub Pages ; pour garder la maîtrise complète, hébergez votre propre installation (ou une copie de la version statique) et indiquez son adresse.
+- Si le site envoie un en-tête Content-Security-Policy, l'origine de l'outil doit être autorisée dans `frame-src` (ou `child-src`), sinon la fenêtre reste vide.
 - Drupal n'accepte que les messages de sa propre fenêtre d'outil, venant de l'adresse configurée.
 - L'outil n'accepte que les messages de la page qui l'affiche, et seulement si son adresse figure dans `RGAA_DRUPAL_ORIGINS` (tous les sites pour la version en ligne).
 - L'outil ne peut être affiché que dans les sites listés (en-tête CSP `frame-ancestors`), ou dans n'importe quel site avec `*`. Dans ce cas, un site quelconque peut afficher l'outil, lui envoyer un contenu et recevoir le code corrigé si le rédacteur clique sur « Renvoyer » : rien d'autre ne lui est transmis (l'historique de l'outil n'est pas partagé avec le site). C'est le cas de la version en ligne.

@@ -63,15 +63,86 @@
     });
   }
 
+  /**
+   * Shows a message or a question in a small modal dialog.
+   *
+   * Replaces window.alert() and window.confirm(), which do not match the admin
+   * interface. A native <dialog> is used, like the checker dialog: it can open
+   * on top of it (top layer), keeps the focus inside, closes with Escape and
+   * gives the focus back to the element that had it.
+   *
+   * @param {object} options
+   *   - title: the dialog title.
+   *   - message: the text of the message or question.
+   *   - confirmLabel: label of the main button.
+   *   - cancelLabel: (optional) label of the cancel button; without it, the
+   *     dialog is a simple message.
+   *
+   * @return {Promise<boolean>}
+   *   Resolves to true if the main button was used, false otherwise.
+   */
+  function ask({ title, message, confirmLabel, cancelLabel }) {
+    return new Promise((resolve) => {
+      counter += 1;
+      const box = document.createElement('dialog');
+      box.className = 'rgaa-check-ask';
+      box.setAttribute('role', cancelLabel ? 'alertdialog' : 'dialog');
+      box.setAttribute('aria-labelledby', `rgaa-check-ask-title-${counter}`);
+      box.setAttribute('aria-describedby', `rgaa-check-ask-text-${counter}`);
+
+      const heading = document.createElement('h2');
+      heading.id = `rgaa-check-ask-title-${counter}`;
+      heading.className = 'rgaa-check-ask__title';
+      heading.textContent = title;
+      const text = document.createElement('p');
+      text.id = `rgaa-check-ask-text-${counter}`;
+      text.textContent = message;
+
+      const actions = document.createElement('div');
+      actions.className = 'rgaa-check-ask__actions';
+      const ok = document.createElement('button');
+      ok.type = 'button';
+      ok.className = 'button button--primary';
+      ok.textContent = confirmLabel;
+      actions.append(ok);
+      let no = null;
+      if (cancelLabel) {
+        no = document.createElement('button');
+        no.type = 'button';
+        no.className = 'button';
+        no.textContent = cancelLabel;
+        actions.append(no);
+      }
+      box.append(heading, text, actions);
+
+      let answer = false;
+      ok.addEventListener('click', () => {
+        answer = true;
+        box.close();
+      });
+      if (no) no.addEventListener('click', () => box.close());
+      box.addEventListener('close', () => {
+        box.remove();
+        resolve(answer);
+      });
+      document.body.append(box);
+      box.showModal();
+      // For a question, the focus goes to the least destructive choice.
+      (no || ok).focus();
+    });
+  }
+
   function openDialog(editor, config) {
     const checker = checkerOf(config.toolUrl || '');
     if (!checker) {
       const msg = Drupal.t(
         'The RGAA checker address is not configured. An administrator must set it in Configuration > Content authoring > RGAA Check.',
       );
-      Drupal.announce(msg, 'assertive');
-      // eslint-disable-next-line no-alert
-      window.alert(msg);
+      ask({
+        title: Drupal.t('Accessibility check (RGAA)'),
+        message: msg,
+        confirmLabel: Drupal.t('OK'),
+      }).then(() => editor.editing.view.focus());
       return;
     }
 
@@ -145,30 +216,34 @@
         e.data.html.length <= MAX_LENGTH
       ) {
         if (editor.isReadOnly) {
-          // eslint-disable-next-line no-alert
-          window.alert(
-            Drupal.t(
+          ask({
+            title: Drupal.t('Send back the corrected code'),
+            message: Drupal.t(
               'The editor is read-only: the corrected code cannot be placed in it.',
             ),
-          );
+            confirmLabel: Drupal.t('OK'),
+          });
           return;
         }
-        if (
-          // eslint-disable-next-line no-alert
-          !window.confirm(
-            Drupal.t(
-              'Replace the editor content with the corrected code? You can undo with Ctrl+Z (Cmd+Z on Mac).',
-            ),
-          )
-        )
-          return;
-        replaceContent(editor, e.data.html);
-        dialog.close();
-        Drupal.announce(
-          Drupal.t(
-            'The corrected code has been placed in the editor. Save the content to keep the corrections.',
+        const { html } = e.data;
+        ask({
+          title: Drupal.t('Send back the corrected code'),
+          message: Drupal.t(
+            'Replace the editor content with the corrected code? You can undo with Ctrl+Z (Cmd+Z on Mac).',
           ),
-        );
+          confirmLabel: Drupal.t('Replace the content'),
+          cancelLabel: Drupal.t('Cancel'),
+        }).then((yes) => {
+          // The checker dialog may have been closed in the meantime.
+          if (!yes || !dialog.open) return;
+          replaceContent(editor, html);
+          dialog.close();
+          Drupal.announce(
+            Drupal.t(
+              'The corrected code has been placed in the editor. Save the content to keep the corrections.',
+            ),
+          );
+        });
       }
     }
 

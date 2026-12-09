@@ -85,6 +85,15 @@ format.
 
 ## Security
 
+- Trust: the checker page runs in the editors' browsers and receives the
+  content they are writing. By setting the checker address, the site owner
+  trusts whatever that origin serves, now and after future updates. If you
+  use the online version, this means trusting its GitHub Pages site; to keep
+  full control, host your own installation (or a copy of the static version)
+  and set its address instead.
+- If the site sends a Content-Security-Policy header, the checker origin must
+  be allowed in `frame-src` (or `child-src`), otherwise the dialog stays
+  empty.
 - Drupal only handles messages that come from its own checker dialog and from
   the configured checker address.
 - The checker only handles messages from the page that displays it, and only
