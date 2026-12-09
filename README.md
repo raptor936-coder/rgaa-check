@@ -2,7 +2,7 @@
 
 Outil libre d'**audit et d'aide à la correction de l'accessibilité** des contenus web, selon le **RGAA 4.1.2**, pensé pour les sites Drupal 11 / CKEditor 5. Il a été développé par [ESIEE-IT](https://www.esiee-it.fr) pour ses propres contenus.
 
-C'est l'outil d'analyse utilisé par le module Drupal [RGAA Check](https://www.drupal.org/project/rgaa_check) (`integrations/drupal/rgaa_check`).
+C'est l'outil d'analyse utilisé par le module Drupal [RGAA Check](https://www.drupal.org/project/rgaa_check), dont la **version stable 1.0.0** est publiée sur drupal.org.
 
 > L'outil **ne délivre aucune attestation de conformité**. Il combine des contrôles automatiques (axe-core et règles propres à Drupal) avec la liste des vérifications humaines à mener. L'« indicateur » affiché est un score interne, pas un taux de conformité RGAA.
 
@@ -26,6 +26,22 @@ Rapports : HTML autonome, JSON, PDF (via l'impression du navigateur). Historique
 **https://raptor936-coder.github.io/rgaa-check/** : analyse de code HTML et bouton CKEditor du module Drupal, sans rien installer. C'est un site statique hébergé sur GitHub Pages : l'analyse se fait entièrement dans votre navigateur et aucun contenu n'est envoyé à un serveur. Il est republié automatiquement à chaque modification de la branche `main` (workflow `.github/workflows/pages.yml`).
 
 L'analyse d'URL et l'analyse de site demandent un serveur (Chromium) : elles ne sont disponibles qu'avec une installation de l'outil, décrite ci-dessous.
+
+## Module Drupal
+
+Le module [RGAA Check](https://www.drupal.org/project/rgaa_check) ajoute un bouton « Vérifier l'accessibilité » à CKEditor 5. Version **1.0.0**, pour Drupal 10.3 ou 11.
+
+```bash
+composer require drupal/rgaa_check
+```
+
+```bash
+drush en rgaa_check
+```
+
+Dans **Configuration > Rédaction de contenu > RGAA Check**, indiquez l'adresse de l'outil : `https://raptor936-coder.github.io/rgaa-check` pour la version en ligne, ou celle de votre propre installation. Ajoutez ensuite le bouton à la barre d'outils de chaque format de texte. Détails : [README du module](integrations/drupal/rgaa_check/README.fr.md).
+
+Le dossier `integrations/drupal/rgaa_check` est une copie du module ; la version de référence est celle de drupal.org.
 
 ## Démarrage rapide
 
@@ -83,7 +99,7 @@ Développement (rechargement à chaud) : `npm run dev:server` dans un terminal, 
 ## Documentation
 
 - [Installation](docs/installation.md)
-- [Module Drupal (bouton CKEditor)](integrations/drupal/rgaa_check/README.md)
+- [Module Drupal (bouton CKEditor)](integrations/drupal/rgaa_check/README.fr.md) ([page du projet sur drupal.org](https://www.drupal.org/project/rgaa_check))
 - [Lancement et configuration](docs/lancement.md)
 - [Guide d'utilisation](docs/utilisation.md)
 - [Architecture et sécurité](docs/architecture.md)
