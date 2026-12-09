@@ -1,6 +1,6 @@
 {
   "name": "rgaa-check",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "license": "AGPL-3.0-or-later",
   "description": "RGAA Check — outil d'audit et d'aide à la correction de l'accessibilité (RGAA 4.1.2)",

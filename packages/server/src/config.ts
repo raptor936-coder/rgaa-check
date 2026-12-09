@@ -35,7 +35,7 @@ export const config = {
   discoverCacheMs: num(process.env.RGAA_DISCOVER_CACHE_MIN, 60) * 60_000,
   /** Nombre maximal de pages d'une analyse groupée (plusieurs pages d'un site). 0 : sans limite. */
   siteMaxPages: num(process.env.RGAA_SITE_MAX_PAGES, 30) || UNLIMITED,
-  userAgent: process.env.RGAA_USER_AGENT ?? 'Mozilla/5.0 (compatible; RGAA-Check/0.1; audit d’accessibilité)',
+  userAgent: process.env.RGAA_USER_AGENT ?? 'Mozilla/5.0 (compatible; RGAA-Check/1.0; audit d’accessibilité)',
   /**
    * Sites Drupal autorisés à intégrer l'outil (bouton « Vérifier l'accessibilité » de CKEditor),
    * ex. « https://www.esiee-it.fr ». « * » : n'importe quel site. Vide : l'outil ne peut être affiché

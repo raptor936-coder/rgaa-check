@@ -8,7 +8,7 @@ npm run build && npm start
 
 Le serveur Fastify sert l'interface compilée (`packages/web/dist`) et l'API d'analyse d'URL sur http://127.0.0.1:8787. Il s'arrête proprement avec Ctrl+C (fermeture de Chromium et du proxy).
 
-Contrôle de santé : `GET /api/health` → `{"ok":true,"name":"RGAA Check","version":"0.1.0"}`.
+Contrôle de santé : `GET /api/health` → `{"ok":true,"name":"RGAA Check","version":"1.0.0"}`.
 
 ## Plusieurs utilisateurs derrière une même adresse IP
 
@@ -65,7 +65,7 @@ Interface : http://127.0.0.1:5173 (les appels `/api` sont relayés vers le port 
 | `RGAA_ACCESS_PASSWORD` | (vide) | Mot de passe d'accès à tout l'outil (authentification du navigateur), 12 caractères au moins. Vide : pas de mot de passe. Après 20 essais erronés en 10 minutes, une adresse IP est bloquée temporairement |
 | `RGAA_ACCESS_MAX_FAILURES` | `20` | Mots de passe erronés tolérés par adresse IP sur 10 minutes |
 | `RGAA_ACCESS_USER` | `testeur` | Identifiant associé au mot de passe d'accès |
-| `RGAA_USER_AGENT` | `… RGAA-Check/0.1 …` | Identifiant du navigateur d'analyse |
+| `RGAA_USER_AGENT` | `… RGAA-Check/1.0 …` | Identifiant du navigateur d'analyse |
 | `RGAA_STATIC_DIR` | `packages/web/dist` | Dossier de l'interface compilée |
 
 ## Tests
