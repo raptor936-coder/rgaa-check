@@ -87,14 +87,14 @@ Développement (rechargement à chaud) : `npm run dev:server` dans un terminal, 
 | `npm run test:drupal` | Test du module Drupal contre un Drupal de test |
 | `npm run package:drupal` | Archive installable du module Drupal (`dist/rgaa_check.zip`) |
 
-## Résultats des tests (version 1.0.0, décembre 2026)
+## Résultats des tests (version 1.0.0, 9 décembre 2026)
 
 - `npm test` : **96 tests réussis** sur 13 fichiers : moteur, règles sur les 16 fichiers d'exemple, bac à sable, corrections et préservation, performance sur 2 Mo, analyse d'URL et protections SSRF, blocage de la mesure d'audience, protections anti-robots, recherche des pages d'un site et jeton d'analyse groupée, synthèse multi-pages, en-têtes de l'intégration Drupal.
 - `npm run test:e2e` : **22 tests réussis** (dont l'historique compressé).
   - Le parcours complet (avec vérification du Web Worker) et le test de contenu malveillant passent sous Chromium, Firefox et WebKit.
   - L'analyse de site, les contrôles axe-core de l'outil lui-même (écrans d'analyse de site compris), le clavier et l'affichage à 320 et 768 px passent sous Chromium.
 - `npm run test:static` : **4 tests réussis** (Chromium et Firefox), lancés aussi à chaque publication sur GitHub Pages : analyse dans un sous-dossier, navigation sans analyse d'URL ni de site, contenu malveillant, intégration CKEditor.
-- `npm run test:drupal` : **4 tests réussis** (Chromium et Firefox) contre Drupal 11.4.14 : parcours CKEditor complet, réglages et barre d'outils.
+- `npm run test:drupal` : **4 tests réussis** (Chromium et Firefox) contre Drupal 11.4.14 avec le module 1.0.0 : parcours CKEditor complet (dont la fenêtre de confirmation du remplacement), réglages et barre d'outils.
 - `npm run typecheck` : aucune erreur.
 
 ## Documentation

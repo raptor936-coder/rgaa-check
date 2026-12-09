@@ -7,12 +7,8 @@ const PASS = process.env.DRUPAL_PASS ?? '';
 
 test('vérification et correction d’un contenu depuis CKEditor 5', async ({ page }) => {
   test.skip(!PASS, 'DRUPAL_PASS non défini');
-  // Boîtes de confirmation (changement de format, remplacement du contenu) : acceptées et notées.
-  const dialogs: string[] = [];
-  page.on('dialog', (d) => {
-    dialogs.push(d.message());
-    void d.accept();
-  });
+  // Boîte de confirmation du navigateur (changement de format de texte, Drupal) : acceptée.
+  page.on('dialog', (d) => void d.accept());
   await page.goto('/user/login');
   await page.locator('#edit-name').fill(USER);
   await page.locator('#edit-pass').fill(PASS);
@@ -46,8 +42,14 @@ test('vérification et correction d’un contenu depuis CKEditor 5', async ({ pa
   await tool.getByRole('tab', { name: /Correction/ }).click();
 
   await tool.getByRole('button', { name: 'Renvoyer le code corrigé dans CKEditor' }).click();
+  // Confirmation dans une fenêtre du module (pas window.confirm) : le focus est sur « Annuler ».
+  const confirm = page.getByRole('alertdialog', { name: 'Renvoyer le code corrigé' });
+  await expect(confirm).toBeVisible();
+  await expect(confirm).toContainText("Remplacer le contenu de l'éditeur");
+  await expect(confirm.getByRole('button', { name: 'Annuler' })).toBeFocused();
+  await confirm.getByRole('button', { name: 'Remplacer le contenu' }).click();
+  await expect(confirm).toBeHidden();
   await expect(dialog).toBeHidden();
-  expect(dialogs.some((m) => m.startsWith("Remplacer le contenu de l'éditeur"))).toBe(true);
 
   const data = () =>
     page.evaluate(() => [...(window as unknown as { Drupal: { CKEditor5Instances: Map<string, { getData(): string }> } }).Drupal.CKEditor5Instances.values()][0].getData());
