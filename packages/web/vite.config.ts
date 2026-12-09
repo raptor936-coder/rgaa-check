@@ -27,6 +27,37 @@ function staticFrameCsp(url: string): string {
 }
 
 /**
+ * Version statique : la politique de sécurité de l'application est placée dans une balise <meta>, puisque
+ * GitHub Pages n'envoie pas d'en-têtes. Même politique que l'en-tête du serveur, sans frame-ancestors
+ * (impossible en <meta> : l'outil doit de toute façon pouvoir s'afficher dans les sites Drupal).
+ */
+function staticAppSecurity(): Plugin {
+  const csp = [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self' data:",
+    "connect-src 'self'",
+    "frame-src 'self'",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'self'",
+  ].join('; ');
+  return {
+    name: 'rgaa-static-app-security',
+    apply: 'build',
+    transformIndexHtml(html) {
+      if (process.env.VITE_RGAA_STATIC !== '1') return html;
+      return html.replace(
+        /<meta charset="UTF-8" \/>/i,
+        (m) => `${m}\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />\n    <meta name="referrer" content="no-referrer" />`,
+      );
+    },
+  };
+}
+
+/**
  * Page d'analyse isolée (/sandbox/frame.html) et ses scripts (axe-core, script d'analyse).
  * En développement, la page est servie avec la même CSP qu'en production (sandbox allow-scripts).
  */
@@ -65,7 +96,7 @@ function sandboxAssets(): Plugin {
 export default defineConfig({
   // Chemin de l'application : « / » par défaut, sous-dossier pour GitHub Pages (déduit de RGAA_PUBLIC_URL).
   base: PUBLIC_URL ? new URL(PUBLIC_URL).pathname : '/',
-  plugins: [react(), tailwindcss(), sandboxAssets()],
+  plugins: [react(), tailwindcss(), sandboxAssets(), staticAppSecurity()],
   define: { __AXE_VERSION__: JSON.stringify(require('axe-core/package.json').version) },
   server: {
     port: 5173,

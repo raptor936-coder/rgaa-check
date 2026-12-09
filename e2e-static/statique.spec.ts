@@ -22,11 +22,20 @@ async function analyse(page: Page) {
 }
 
 test('analyse du HTML dans un sous-dossier, sans serveur', async ({ page }) => {
+  // Politique de sécurité de l'application en <meta> (pas d'en-têtes sur GitHub Pages), sans violation.
+  // Les blocages du cadre isolé (images du contenu analysé, sans 'self') sont voulus et ignorés.
+  const violations: string[] = [];
+  page.on('console', (m) => {
+    if (m.type() === 'error' && /Content.Security.Policy/i.test(m.text()) && m.text().includes("'self'")) violations.push(m.text());
+  });
   await page.goto('#/html');
+  await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', /script-src 'self'/);
+  await expect(page.locator('meta[name="referrer"]')).toHaveAttribute('content', 'no-referrer');
   await page.getByRole('button', { name: 'Charger un exemple' }).click();
   await analyse(page);
   await expect(page.getByRole('main')).toContainText('non-conformité(s) détectée(s) automatiquement');
   await expect(page.getByRole('main')).not.toContainText('Analyse partielle');
+  expect(violations).toEqual([]);
 });
 
 test('analyses serveur absentes de la navigation et expliquées', async ({ page }) => {
