@@ -24,6 +24,10 @@
   /**
    * Returns the origin and the base address (with its path) of the checker.
    *
+   * Same rules as the settings form, in case the configuration was changed
+   * another way (configuration import): HTTPS, or HTTP for a local checker
+   * only, and no user name or password.
+   *
    * @param {string} url
    *   The checker address, for example https://example.github.io/rgaa-check.
    *
@@ -34,12 +38,17 @@
   function checkerOf(url) {
     try {
       const u = new URL(url);
-      return u.protocol === 'https:' || u.protocol === 'http:'
-        ? {
-            origin: u.origin,
-            base: u.origin + u.pathname.replace(/\/+$/, ''),
-          }
-        : null;
+      const local = ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
+      if (u.protocol !== 'https:' && !(u.protocol === 'http:' && local)) {
+        return null;
+      }
+      if (u.username || u.password) {
+        return null;
+      }
+      return {
+        origin: u.origin,
+        base: u.origin + u.pathname.replace(/\/+$/, ''),
+      };
     } catch (e) {
       return null;
     }

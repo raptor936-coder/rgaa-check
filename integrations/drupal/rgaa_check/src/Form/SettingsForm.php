@@ -80,6 +80,11 @@ class SettingsForm extends ConfigFormBase {
     if (!is_array($parts) || ($scheme !== 'https' && !($scheme === 'http' && $local))) {
       $form_state->setErrorByName('tool_url', $this->t('The checker address must start with https:// (http:// is only accepted for localhost).'));
     }
+    // No credentials in the address: they would be sent to the checker and
+    // shown in the page settings of every editor.
+    elseif (isset($parts['user']) || isset($parts['pass'])) {
+      $form_state->setErrorByName('tool_url', $this->t('Enter the address of the checker without a user name or password.'));
+    }
     // A path is allowed (checker published in a folder, such as GitHub
     // Pages), a query string or a fragment is not: the module adds
     // "/#/drupal" to this address.

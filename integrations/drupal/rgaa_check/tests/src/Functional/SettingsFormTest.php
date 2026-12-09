@@ -83,6 +83,7 @@ class SettingsFormTest extends BrowserTestBase {
       'https://rgaa.example.org/?a=1' => 'Enter the address of the checker without a query string or fragment',
       'https://rgaa.example.org/check#/drupal' => 'Enter the address of the checker without a query string or fragment',
       'https://rgaa.example.org/a%20b' => 'Enter the address of the checker without a query string or fragment',
+      'https://user:secret@rgaa.example.org' => 'Enter the address of the checker without a user name or password',
     ];
     foreach ($errors as $url => $message) {
       $this->submitForm(['tool_url' => $url], 'Save configuration');

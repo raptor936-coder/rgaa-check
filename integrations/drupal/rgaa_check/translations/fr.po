@@ -112,3 +112,6 @@ msgstr "Remplacer le contenu"
 
 msgid "Cancel"
 msgstr "Annuler"
+
+msgid "Enter the address of the checker without a user name or password."
+msgstr "Indiquez l'adresse de l'outil sans nom d'utilisateur ni mot de passe."
