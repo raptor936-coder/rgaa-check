@@ -4,6 +4,35 @@
   "private": true,
   "license": "AGPL-3.0-or-later",
   "description": "RGAA Check — outil d'audit et d'aide à la correction de l'accessibilité (RGAA 4.1.2)",
+  "keywords": [
+    "accessibility",
+    "accessibilité",
+    "accessibilite",
+    "accessibilité numérique",
+    "a11y",
+    "RGAA",
+    "RGAA 4.1",
+    "WCAG",
+    "WCAG 2.1",
+    "audit",
+    "audit d'accessibilité",
+    "accessibility checker",
+    "accessibility audit",
+    "web accessibility",
+    "axe-core",
+    "HTML",
+    "Drupal",
+    "CKEditor 5",
+    "France"
+  ],
+  "homepage": "https://raptor936-coder.github.io/rgaa-check/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/raptor936-coder/rgaa-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/raptor936-coder/rgaa-check/issues"
+  },
   "type": "module",
   "workspaces": [
     "packages/*"
