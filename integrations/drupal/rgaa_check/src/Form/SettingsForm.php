@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\rgaa_check\Form;
 
 use Drupal\Core\Form\ConfigFormBase;
+use Drupal\Core\Form\ConfigTarget;
 use Drupal\Core\Form\FormStateInterface;
 
 /**
@@ -30,8 +31,6 @@ class SettingsForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
-    $config = $this->config('rgaa_check.settings');
-
     $form['intro'] = [
       '#type' => 'html_tag',
       '#tag' => 'p',
@@ -41,7 +40,8 @@ class SettingsForm extends ConfigFormBase {
       '#type' => 'url',
       '#title' => $this->t('Checker address'),
       '#description' => $this->t('For example https://raptor936-coder.github.io/rgaa-check (online version, usable by any site) or the address of your own installation, such as https://rgaa.example.org. For your own installation, the address of this site (@origin) must be allowed in the RGAA_DRUPAL_ORIGINS variable, or the variable must be set to *.', ['@origin' => $this->getRequest()->getSchemeAndHttpHost()]),
-      '#default_value' => $config->get('tool_url'),
+      // Saved without the trailing slash: the module adds "/#/drupal".
+      '#config_target' => new ConfigTarget('rgaa_check.settings', 'tool_url', toConfig: static fn (?string $value): string => rtrim(trim((string) $value), '/')),
       '#required' => TRUE,
     ];
     $form['colors'] = [
@@ -53,7 +53,7 @@ class SettingsForm extends ConfigFormBase {
     $form['colors']['text_color'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Default text color'),
-      '#default_value' => $config->get('text_color'),
+      '#config_target' => new ConfigTarget('rgaa_check.settings', 'text_color', toConfig: static fn (?string $value): string => trim((string) $value)),
       '#size' => 10,
       '#maxlength' => 9,
       '#placeholder' => '#000000',
@@ -61,7 +61,7 @@ class SettingsForm extends ConfigFormBase {
     $form['colors']['background_color'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Default background color'),
-      '#default_value' => $config->get('background_color'),
+      '#config_target' => new ConfigTarget('rgaa_check.settings', 'background_color', toConfig: static fn (?string $value): string => trim((string) $value)),
       '#size' => 10,
       '#maxlength' => 9,
       '#placeholder' => '#ffffff',
@@ -98,18 +98,6 @@ class SettingsForm extends ConfigFormBase {
       }
     }
     parent::validateForm($form, $form_state);
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public function submitForm(array &$form, FormStateInterface $form_state): void {
-    $this->config('rgaa_check.settings')
-      ->set('tool_url', rtrim((string) $form_state->getValue('tool_url'), '/'))
-      ->set('text_color', trim((string) $form_state->getValue('text_color')))
-      ->set('background_color', trim((string) $form_state->getValue('background_color')))
-      ->save();
-    parent::submitForm($form, $form_state);
   }
 
 }

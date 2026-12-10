@@ -10,5 +10,7 @@ include:
   - template: Jobs/Secret-Detection.gitlab-ci.yml
 
 variables:
+  # Also test on Drupal 10 (hooks: #[LegacyHook] functions are used there).
+  OPT_IN_TEST_PREVIOUS_MAJOR: 1
   # French files are checked by people, not by the English spell checker.
   _CSPELL_IGNORE_PATHS: 'README.fr.md, translations/*.po'

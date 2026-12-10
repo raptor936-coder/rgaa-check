@@ -1,0 +1,7 @@
+services:
+  # Hook implementations. Drupal 11.1 and later register this class
+  # automatically; the declaration is kept for Drupal 10.3 to 11.0, where the
+  # procedural functions of rgaa_check.module call it.
+  Drupal\rgaa_check\Hook\RgaaCheckHooks:
+    class: Drupal\rgaa_check\Hook\RgaaCheckHooks
+    arguments: ['@extension.list.module', '@string_translation']
