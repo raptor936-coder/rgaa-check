@@ -20,13 +20,13 @@ const FRAGMENT_DISABLED = [
 
 /** Règles toujours désactivées : remplacées par une règle RGAA Check plus précise, ou hors RGAA 4.1.2. */
 const ALWAYS_DISABLED = [
-  'heading-order', // remplacée par esiee-titres-hierarchie (avec position et correction)
+  'heading-order', // remplacée par rgaa-titres-hierarchie (avec position et correction)
   'frame-tested', // les contenus des iframes ne sont jamais chargés (sécurité)
   'target-size', // WCAG 2.2, hors RGAA 4.1.2
   'color-contrast-enhanced', // niveau AAA
-  'meta-refresh', // les <meta http-equiv> sont neutralisés : contrôle fait par esiee-meta-refresh
+  'meta-refresh', // les <meta http-equiv> sont neutralisés : contrôle fait par rgaa-meta-refresh
   'meta-refresh-no-exceptions',
-  'duplicate-id', // obsolète dans axe : remplacée par esiee-id-duplique
+  'duplicate-id', // obsolète dans axe : remplacée par rgaa-id-duplique
   'duplicate-id-active',
   'duplicate-id-aria',
 ];
@@ -103,7 +103,7 @@ export const AXE_RECOMMENDATIONS: Record<string, string> = {
     "Associez chaque champ à une étiquette visible : <label for=\"identifiant-du-champ\">…</label>. Le texte indicatif (placeholder) ne remplace pas une étiquette.",
   'select-name': 'Associez la liste déroulante à une étiquette <label for="…">.',
   'color-contrast':
-    "Augmentez le contraste entre le texte et son arrière-plan : 4,5:1 au minimum pour un texte courant, 3:1 pour un texte de grande taille (24 px, ou 18,5 px en gras). Ne modifiez pas une couleur de l'identité ESIEE-IT sans validation de la communication.",
+    "Augmentez le contraste entre le texte et son arrière-plan : 4,5:1 au minimum pour un texte courant, 3:1 pour un texte de grande taille (24 px, ou 18,5 px en gras).",
   list: 'Une liste <ul> ou <ol> ne doit contenir que des éléments <li> (ou <script>/<template>).',
   listitem: 'Un élément <li> doit être placé dans une liste <ul> ou <ol>.',
   'definition-list': 'Une liste de définitions <dl> ne doit contenir que des groupes <dt>/<dd>.',

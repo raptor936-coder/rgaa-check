@@ -24,7 +24,7 @@ export function safeOrigin(origin: string): string | null {
   return /^https?:\/\/[a-z0-9.-]+(:\d+)?$|^https?:\/\/\[[0-9a-f:]+\](:\d+)?$/i.test(origin) ? origin : null;
 }
 
-/** Liste d'origines séparées par des virgules (ex. « https://www.esiee-it.fr,https://preprod.esiee-it.fr »). */
+/** Liste d'origines séparées par des virgules (ex. « https://www.exemple.fr,https://preprod.exemple.fr »). */
 export function parseOrigins(list: string | undefined): string[] {
   return (list ?? '')
     .split(',')

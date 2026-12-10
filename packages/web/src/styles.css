@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Identité visuelle ESIEE-IT */
+/* Couleurs de l'interface */
 @theme {
   --color-bleu: #2456A6;
   --color-bleu-2: #3979C9;

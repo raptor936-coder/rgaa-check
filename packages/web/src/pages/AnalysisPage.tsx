@@ -150,7 +150,7 @@ function AnalysisView({ initial }: { initial: StoredAnalysis }) {
   };
 
   const reportHtml = () => renderReportHtml(r, { appliedFixes: correction.applied, ignored: correction.ignored, afterCorrection: !stale ? a.corrected?.result : null });
-  const fileBase = `rgaa-esiee-it-${slug(a.name)}-${r.date.slice(0, 10)}`;
+  const fileBase = `rgaa-check-${slug(a.name)}-${r.date.slice(0, 10)}`;
 
   function exportPdf() {
     // Impression du rapport dans une iframe sans script : « Enregistrer au format PDF » dans la boîte d'impression.

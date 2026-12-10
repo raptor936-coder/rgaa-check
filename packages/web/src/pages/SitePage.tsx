@@ -123,7 +123,7 @@ export function SitePage() {
               inputMode="url"
               autoComplete="url"
               className="field"
-              placeholder={mode === 'plan' ? 'https://www.esiee-it.fr/' : 'https://www.esiee-it.fr/fr/formations'}
+              placeholder={mode === 'plan' ? 'https://www.exemple.fr/' : 'https://www.exemple.fr/fr/formations'}
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               aria-describedby={error ? ids.err : undefined}

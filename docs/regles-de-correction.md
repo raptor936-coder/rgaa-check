@@ -6,8 +6,7 @@
 2. **Une correction = un patch minimal** : seule la plage de texte concernée est remplacée (un attribut ajouté, une balise renommée). Indentation, classes, styles en ligne, attributs `data-*`, liens et `<drupal-media>` sont préservés. Un **contrôle de préservation** le vérifie après chaque correction.
 3. **Rien n'est appliqué sans accord** : chaque correction est acceptée ou ignorée individuellement.
 4. **Aucun texte n'est inventé** : les alternatives d'images, intitulés de liens, titres de cadres et légendes de tableaux sont saisis par l'utilisateur. Une **suggestion** n'est proposée que si elle provient du contenu lui-même (ex. le `title` existant d'une image, le titre de section qui précède un lien « En savoir plus »).
-5. **Les couleurs de la charte** ESIEE-IT (#2456A6, #3979C9, #EEF4FC, #DCE7F5, #5b5b5b, #FFFFFF) sont signalées « validation requise ».
-6. Les textes saisis sont **échappés** avant insertion : impossible d'injecter du HTML par ce biais.
+5. Les textes saisis sont **échappés** avant insertion : impossible d'injecter du HTML par ce biais.
 
 ## Types de correction
 

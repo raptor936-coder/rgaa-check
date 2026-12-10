@@ -38,7 +38,7 @@ export const config = {
   userAgent: process.env.RGAA_USER_AGENT ?? 'Mozilla/5.0 (compatible; RGAA-Check/1.0; audit d’accessibilité)',
   /**
    * Sites Drupal autorisés à intégrer l'outil (bouton « Vérifier l'accessibilité » de CKEditor),
-   * ex. « https://www.esiee-it.fr ». « * » : n'importe quel site. Vide : l'outil ne peut être affiché
+   * ex. « https://www.exemple.fr ». « * » : n'importe quel site. Vide : l'outil ne peut être affiché
    * dans aucun autre site.
    */
   drupalOrigins: process.env.RGAA_DRUPAL_ORIGINS?.trim() === '*' ? ['*'] : parseOrigins(process.env.RGAA_DRUPAL_ORIGINS),

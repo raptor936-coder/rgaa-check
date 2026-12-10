@@ -3,7 +3,7 @@ import type { Confidence, Finding, Fix, Scope, Severity, Theme } from '../types.
 import type { ParsedSource, El } from '../html/parse.ts';
 import { nearestLoc, selectorOf, snippetOf } from '../html/parse.ts';
 
-export interface EsieeRule {
+export interface RgaaRule {
   id: string;
   title: string;
   theme: Theme;
@@ -45,13 +45,13 @@ export interface FindingOverrides {
   title?: string;
 }
 
-export function makeFinding(ctx: RuleContext, rule: EsieeRule, el: El, o: FindingOverrides = {}): Finding {
+export function makeFinding(ctx: RuleContext, rule: RgaaRule, el: El, o: FindingOverrides = {}): Finding {
   const loc = nearestLoc(ctx.p, el);
   const status = o.status ?? rule.status;
   return {
     id: `${rule.id}@${loc ? loc.startOffset : selectorOf(el)}`,
     ruleId: rule.id,
-    engine: 'esiee',
+    engine: 'rgaa',
     status,
     theme: rule.theme,
     criteria: o.criteria ?? rule.criteria,

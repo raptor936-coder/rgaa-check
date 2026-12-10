@@ -20,7 +20,7 @@ export function UrlPage() {
       parsed = new URL(url.trim());
       if (!/^https?:$/.test(parsed.protocol)) throw new Error();
     } catch {
-      setError('Saisissez une adresse complète commençant par http:// ou https:// (ex. https://www.esiee-it.fr/fr/formations).');
+      setError('Saisissez une adresse complète commençant par http:// ou https:// (ex. https://www.exemple.fr/fr/formations).');
       return;
     }
     setBusy(true);
@@ -52,7 +52,7 @@ export function UrlPage() {
           inputMode="url"
           autoComplete="url"
           className="field"
-          placeholder="https://www.esiee-it.fr/fr/…"
+          placeholder="https://www.exemple.fr/fr/…"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           aria-describedby={`${ids.help}${error ? ` ${ids.err}` : ''}`}

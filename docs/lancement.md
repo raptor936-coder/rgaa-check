@@ -60,7 +60,7 @@ Interface : http://127.0.0.1:5173 (les appels `/api` sont relayés vers le port 
 | `RGAA_JOBS_PER_IP` | `3` | Analyses de site menées en même temps depuis une même adresse IP |
 | `RGAA_DISCOVER_CACHE_MIN` | `60` | Minutes pendant lesquelles la liste des pages d'un site (plan, liens) est réutilisée ; `0` pour désactiver |
 | `RGAA_SITE_MAX_PAGES` | `30` | Nombre maximal de pages d'une analyse de site (`0` : sans limite) |
-| `RGAA_DRUPAL_ORIGINS` | (vide) | Sites Drupal autorisés à afficher l'outil (bouton CKEditor), séparés par des virgules, ex. `https://www.esiee-it.fr`. `*` : n'importe quel site (HTTP ou HTTPS), utile quand le module est installé librement. Vide : l'outil ne peut être affiché dans aucun autre site |
+| `RGAA_DRUPAL_ORIGINS` | (vide) | Sites Drupal autorisés à afficher l'outil (bouton CKEditor), séparés par des virgules, ex. `https://www.exemple.fr`. `*` : n'importe quel site (HTTP ou HTTPS), utile quand le module est installé librement. Vide : l'outil ne peut être affiché dans aucun autre site |
 | `RGAA_FORCE_HTTPS` | (vide) | `1` quand l'outil est servi en HTTPS par un intermédiaire qui n'envoie pas `X-Forwarded-Proto` (certains tunnels) |
 | `RGAA_ACCESS_PASSWORD` | (vide) | Mot de passe d'accès à tout l'outil (authentification du navigateur), 12 caractères au moins. Vide : pas de mot de passe. Après 20 essais erronés en 10 minutes, une adresse IP est bloquée temporairement |
 | `RGAA_ACCESS_MAX_FAILURES` | `20` | Mots de passe erronés tolérés par adresse IP sur 10 minutes |

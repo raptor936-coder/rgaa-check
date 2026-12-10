@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 
 const PORT = Number(process.env.SITE_PORT ?? 8791);
 const fx = (n) => readFileSync(new URL(`../fixtures/${n}`, import.meta.url), 'utf8');
-const footer = '<footer><p>ESIEE-IT · <a href="/plan">Cliquez ici</a></p></footer>';
+const footer = '<footer><p>Mon site · <a href="/plan">Cliquez ici</a></p></footer>';
 const page = (title, body) =>
   `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>${title}</title></head><body><main><h1>${title}</h1>${body}</main>${footer}</body></html>`;
 const pages = {

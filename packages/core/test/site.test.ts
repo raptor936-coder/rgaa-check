@@ -30,8 +30,8 @@ describe('analyse de plusieurs pages', () => {
     expect(pb.pages).toHaveLength(3);
     expect(pb.repeated).toBeGreaterThanOrEqual(3);
     // Un problème présent sur une seule page n'est pas « commun ».
-    expect(s.repeated.some((r) => r.ruleId === 'esiee-titres-hierarchie')).toBe(false);
-    expect(s.problems.find((p) => p.ruleId === 'esiee-titres-hierarchie')?.pages).toEqual(['https://exemple.fr/b']);
+    expect(s.repeated.some((r) => r.ruleId === 'rgaa-titres-hierarchie')).toBe(false);
+    expect(s.problems.find((p) => p.ruleId === 'rgaa-titres-hierarchie')?.pages).toEqual(['https://exemple.fr/b']);
   });
 
   it('statut consolidé d’un critère : le plus défavorable', () => {

@@ -1,5 +1,5 @@
 // Thématiques E – Listes (RGAA 9.3) et F – Tableaux (RGAA 5).
-import type { EsieeRule } from './framework.ts';
+import type { RgaaRule } from './framework.ts';
 import { makeFinding } from './framework.ts';
 import type { El } from '../html/parse.ts';
 import { childElements, childNodes, closest, getAttr, hasAttr, isElement, nodeIndex, startTagLoc, endTagLoc, textContent, afterTagNameOffset } from '../html/parse.ts';
@@ -117,9 +117,9 @@ function fakeListFix(ps: ParsedSource, run: El[]): Fix | null {
   };
 }
 
-export const listRules: EsieeRule[] = [
+export const listRules: RgaaRule[] = [
   {
-    id: 'esiee-fausse-liste',
+    id: 'rgaa-fausse-liste',
     title: 'Liste non balisée comme une liste',
     theme: 'listes',
     criteria: ['9.3'],
@@ -189,9 +189,9 @@ const hasCaption = (t: El) =>
   hasAttr(t, 'aria-labelledby') ||
   !!(getAttr(t, 'title') ?? '').trim();
 
-export const tableRules: EsieeRule[] = [
+export const tableRules: RgaaRule[] = [
   {
-    id: 'esiee-tableau-sans-entete',
+    id: 'rgaa-tableau-sans-entete',
     title: 'Tableau sans cellule d’en-tête',
     theme: 'tableaux',
     criteria: ['5.6', '5.3'],
@@ -243,7 +243,7 @@ export const tableRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-tableau-sans-titre',
+    id: 'rgaa-tableau-sans-titre',
     title: 'Tableau de données sans titre',
     theme: 'tableaux',
     criteria: ['5.4', '5.1'],
@@ -275,7 +275,7 @@ export const tableRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-tableau-presentation',
+    id: 'rgaa-tableau-presentation',
     title: 'Tableau de mise en page avec des éléments de tableau de données',
     theme: 'tableaux',
     criteria: ['5.8'],
@@ -299,7 +299,7 @@ export const tableRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-th-scope',
+    id: 'rgaa-th-scope',
     title: 'En-têtes de lignes et de colonnes sans portée',
     theme: 'tableaux',
     criteria: ['5.7'],

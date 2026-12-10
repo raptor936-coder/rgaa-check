@@ -70,8 +70,6 @@ Chaque fiche indique le niveau de **confiance** de la détection (élevée, moye
 5. **Copier le HTML corrigé** puis recollez-le dans CKEditor (mode Source). Vous pouvez aussi le télécharger.
 6. **Relancer l'analyse sur le code corrigé** compare l'avant et l'après. Le code corrigé n'est pas garanti conforme pour autant.
 
-Les couleurs de la charte ESIEE-IT (#2456A6, #3979C9…) sont signalées par un badge « validation requise » : ne les modifiez qu'avec l'accord du service communication.
-
 ## 7. Exporter
 
 Dans l'onglet **Rapport et exports** :

@@ -1,6 +1,6 @@
 // Thématiques G – Formulaires (RGAA 11), H – Médias (RGAA 2 et 4),
 // I – Navigation et interactions (RGAA 7, 10.7, 12) et présentation (RGAA 10).
-import type { EsieeRule } from './framework.ts';
+import type { RgaaRule } from './framework.ts';
 import { makeFinding, norm } from './framework.ts';
 import type { El } from '../html/parse.ts';
 import { childElements, closest, getAttr, hasAttr, textContent } from '../html/parse.ts';
@@ -22,9 +22,9 @@ function labelOf(field: El, els: El[]): El | null {
 const MEDIA_HOSTS = /(youtube\.com|youtube-nocookie\.com|youtu\.be|vimeo\.com|dailymotion\.com|dai\.ly|soundcloud\.com|spotify\.com|deezer\.com|ausha\.co|acast\.com|tiktok\.com|instagram\.com|facebook\.com\/plugins\/video|canva\.com|genial\.ly)/i;
 const GENERIC_FRAME_TITLES = new Set(['iframe', 'frame', 'video', 'youtube video player', 'youtube', 'vimeo', 'embedded content', 'contenu integre', 'lecteur', 'player', 'media', 'carte', 'map', 'widget']);
 
-export const formRules: EsieeRule[] = [
+export const formRules: RgaaRule[] = [
   {
-    id: 'esiee-champ-placeholder-seul',
+    id: 'rgaa-champ-placeholder-seul',
     title: 'Champ identifié uniquement par son texte indicatif (placeholder)',
     theme: 'formulaires',
     criteria: ['11.1'],
@@ -53,7 +53,7 @@ export const formRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-champ-obligatoire',
+    id: 'rgaa-champ-obligatoire',
     title: 'Champ obligatoire non signalé dans l’étiquette',
     theme: 'formulaires',
     criteria: ['11.10'],
@@ -79,7 +79,7 @@ export const formRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-groupe-champs',
+    id: 'rgaa-groupe-champs',
     title: 'Boutons radio ou cases à cocher non regroupés',
     theme: 'formulaires',
     criteria: ['11.5', '11.6'],
@@ -106,9 +106,9 @@ export const formRules: EsieeRule[] = [
   },
 ];
 
-export const mediaRules: EsieeRule[] = [
+export const mediaRules: RgaaRule[] = [
   {
-    id: 'esiee-video-sous-titres',
+    id: 'rgaa-video-sous-titres',
     title: 'Vidéo : sous-titres et transcription à vérifier',
     theme: 'medias',
     criteria: ['4.1', '4.3'],
@@ -129,7 +129,7 @@ export const mediaRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-audio-transcription',
+    id: 'rgaa-audio-transcription',
     title: 'Audio : transcription à vérifier',
     theme: 'medias',
     criteria: ['4.1'],
@@ -145,7 +145,7 @@ export const mediaRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-media-integre',
+    id: 'rgaa-media-integre',
     title: 'Média intégré (YouTube, Vimeo…) à vérifier',
     theme: 'medias',
     criteria: ['4.1', '4.3', '4.11'],
@@ -165,7 +165,7 @@ export const mediaRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-iframe-titre-generique',
+    id: 'rgaa-iframe-titre-generique',
     title: "Titre d'iframe non pertinent",
     theme: 'medias',
     criteria: ['2.2'],
@@ -184,7 +184,7 @@ export const mediaRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-lecture-auto',
+    id: 'rgaa-lecture-auto',
     title: 'Lecture automatique',
     theme: 'medias',
     criteria: ['4.10', '13.8'],
@@ -206,9 +206,9 @@ const PRESENTATIONAL_ATTRS = ['align', 'alink', 'background', 'bgcolor', 'border
 const SIZE_OK = new Set(['img', 'object', 'embed', 'canvas', 'svg', 'video', 'iframe', 'input', 'source', 'col', 'colgroup']);
 const INTERACTIVE = new Set(['a', 'button', 'input', 'select', 'textarea', 'summary', 'details', 'label', 'option']);
 
-export const interactionRules: EsieeRule[] = [
+export const interactionRules: RgaaRule[] = [
   {
-    id: 'esiee-clic-non-natif',
+    id: 'rgaa-clic-non-natif',
     title: 'Élément cliquable inaccessible au clavier',
     theme: 'navigation',
     criteria: ['7.1', '7.3'],
@@ -230,7 +230,7 @@ export const interactionRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-focus-masque',
+    id: 'rgaa-focus-masque',
     title: 'Indicateur de focus supprimé',
     theme: 'navigation',
     criteria: ['10.7'],
@@ -249,7 +249,7 @@ export const interactionRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-script-contenu',
+    id: 'rgaa-script-contenu',
     title: 'Script présent dans le contenu',
     theme: 'navigation',
     criteria: ['7.1'],
@@ -265,7 +265,7 @@ export const interactionRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-presentation-html',
+    id: 'rgaa-presentation-html',
     title: 'Balises ou attributs de présentation',
     theme: 'presentation',
     criteria: ['10.1'],
@@ -291,7 +291,7 @@ export const interactionRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-espacement-vide',
+    id: 'rgaa-espacement-vide',
     title: 'Paragraphes vides utilisés pour espacer',
     theme: 'presentation',
     criteria: ['10.1'],

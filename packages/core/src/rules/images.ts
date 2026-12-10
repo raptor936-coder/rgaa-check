@@ -1,5 +1,5 @@
 // Thématique A – Images (RGAA thématique 1).
-import type { EsieeRule } from './framework.ts';
+import type { RgaaRule } from './framework.ts';
 import { makeFinding, norm } from './framework.ts';
 import { getAttr, hasAttr, closest, childElements, textContent } from '../html/parse.ts';
 import { inputAttrFix, removeAttrFix, setAttrFix } from '../fix/fixes.ts';
@@ -16,9 +16,9 @@ const TEXT_HINTS = /(affiche|flyer|infographi|banniere|banner|programme|planning
 const isDecorativeMarked = (el: El) =>
   getAttr(el, 'alt') === '' || getAttr(el, 'role') === 'presentation' || getAttr(el, 'role') === 'none' || getAttr(el, 'aria-hidden') === 'true';
 
-export const imageRules: EsieeRule[] = [
+export const imageRules: RgaaRule[] = [
   {
-    id: 'esiee-img-alt-generique',
+    id: 'rgaa-img-alt-generique',
     title: "Texte alternatif d'image générique ou insuffisant",
     theme: 'images',
     criteria: ['1.3'],
@@ -62,7 +62,7 @@ export const imageRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-img-alt-long',
+    id: 'rgaa-img-alt-long',
     title: 'Texte alternatif très long',
     theme: 'images',
     criteria: ['1.3', '1.6'],
@@ -82,7 +82,7 @@ export const imageRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-img-decorative-titre',
+    id: 'rgaa-img-decorative-titre',
     title: 'Image décorative avec un titre ou un nom accessible',
     theme: 'images',
     criteria: ['1.2'],
@@ -120,7 +120,7 @@ export const imageRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-img-texte',
+    id: 'rgaa-img-texte',
     title: 'Image contenant probablement du texte',
     theme: 'images',
     criteria: ['1.8', '1.3'],
@@ -143,7 +143,7 @@ export const imageRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-drupal-media',
+    id: 'rgaa-drupal-media',
     title: 'Média Drupal : alternative à vérifier dans la médiathèque',
     theme: 'images',
     criteria: ['1.1', '1.3'],
@@ -166,7 +166,7 @@ export const imageRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-svg-alternative',
+    id: 'rgaa-svg-alternative',
     title: 'Image SVG sans alternative ni masquage',
     theme: 'images',
     criteria: ['1.1', '1.2'],

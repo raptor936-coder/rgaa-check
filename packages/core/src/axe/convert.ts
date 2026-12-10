@@ -12,7 +12,6 @@ import {
   wrapFix,
   VISUALLY_HIDDEN,
 } from '../fix/fixes.ts';
-import { BRAND_COLORS } from '../themes.ts';
 import { contrastRatio, findColorDeclaration, lightness, nearestCompliantColor, parseColor } from '../color.ts';
 
 export interface ElementMapping {
@@ -170,7 +169,7 @@ function axeFixes(ruleId: string, p: ParsedSource, el: El, node: RunnerNode, sta
           label: 'Saisir le texte alternatif',
           explanation: "L'outil n'invente jamais d'alternative : décrivez l'information portée par l'image dans son contexte.",
           inputLabel: 'Texte alternatif (attribut alt)',
-          help: 'Quelques mots, sans « image de ». Exemple : « Logo ESIEE-IT ».',
+          help: 'Quelques mots, sans « image de ». Exemple : « Plan d’accès au bâtiment ».',
         }),
       );
       if (ruleId === 'image-alt')
@@ -346,9 +345,8 @@ function contrastFixes(p: ParsedSource, el: El, node: RunnerNode): Fix[] {
     // Écart de luminosité : au-delà de 0,5 la proposition inverserait le design (clair <-> foncé).
     const delta = Math.abs(lightness(parseColor(suggestion)!) - lightness(current));
     const ratio = contrastRatio(parseColor(suggestion)!, other).toFixed(2);
-    const brand = BRAND_COLORS.includes(hex);
     const what = prop === 'color' ? 'du texte' : 'du fond';
-    const text = `${intro} Couleur ${what} proposée : ${suggestion} (${ratio}:1), même teinte que ${hex}.${brand ? " Il s'agit d'une couleur de l'identité visuelle ESIEE-IT : ce changement doit être validé par la communication avant publication." : ''}`;
+    const text = `${intro} Couleur ${what} proposée : ${suggestion} (${ratio}:1), même teinte que ${hex}.`;
     const found = inlineColorPatch(p, el, prop, current, suggestion);
     if (found)
       fixes.push({
@@ -357,13 +355,11 @@ function contrastFixes(p: ParsedSource, el: El, node: RunnerNode): Fix[] {
         label: `Couleur ${what} : remplacer ${found.value} par ${suggestion}`,
         explanation: text + (found.onAncestor ? ' La couleur est définie sur un élément parent : la modification s’applique à tout son contenu.' : ''),
         patches: [found.patch],
-        brandColor: brand,
         delta,
       });
     else if (prop === 'color')
       fixes.push({
         ...editorialFix(`Couleur ${what} : utiliser ${suggestion} (dans le thème)`, text + ' La couleur ne provient pas d’un style inline : elle doit être corrigée dans le thème Drupal ou la classe CSS utilisée.'),
-        brandColor: brand,
         delta,
       });
   }

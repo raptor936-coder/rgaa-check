@@ -1,5 +1,5 @@
 // Thématique B – Structure et titres (RGAA 8 et 9).
-import type { EsieeRule } from './framework.ts';
+import type { RgaaRule } from './framework.ts';
 import { makeFinding } from './framework.ts';
 import type { El } from '../html/parse.ts';
 import { childNodes, getAttr, isElement, textContent } from '../html/parse.ts';
@@ -37,9 +37,9 @@ export function previousHeading(els: El[], el: El): El | undefined {
   return found;
 }
 
-export const structureRules: EsieeRule[] = [
+export const structureRules: RgaaRule[] = [
   {
-    id: 'esiee-titres-hierarchie',
+    id: 'rgaa-titres-hierarchie',
     title: 'Niveau de titre sauté',
     theme: 'structure',
     criteria: ['9.1'],
@@ -78,7 +78,7 @@ export const structureRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-h1-fragment',
+    id: 'rgaa-h1-fragment',
     title: 'Titre de niveau 1 dans un contenu intégré',
     theme: 'structure',
     criteria: ['9.1'],
@@ -109,7 +109,7 @@ export const structureRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-faux-titre',
+    id: 'rgaa-faux-titre',
     title: 'Paragraphe mis en forme comme un titre',
     theme: 'structure',
     criteria: ['9.1'],
@@ -154,7 +154,7 @@ export const structureRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-titre-long',
+    id: 'rgaa-titre-long',
     title: 'Titre très long',
     theme: 'structure',
     criteria: ['9.1'],
@@ -170,7 +170,7 @@ export const structureRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-id-duplique',
+    id: 'rgaa-id-duplique',
     title: 'Identifiant (id) utilisé plusieurs fois',
     theme: 'structure',
     criteria: ['8.2'],
@@ -196,7 +196,7 @@ export const structureRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-meta-refresh',
+    id: 'rgaa-meta-refresh',
     title: 'Redirection ou rafraîchissement automatique',
     theme: 'consultation',
     criteria: ['13.1'],
@@ -217,7 +217,7 @@ export const structureRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-composant-personnalise',
+    id: 'rgaa-composant-personnalise',
     title: 'Composant personnalisé à vérifier une fois rendu',
     theme: 'navigation',
     criteria: ['7.1'],

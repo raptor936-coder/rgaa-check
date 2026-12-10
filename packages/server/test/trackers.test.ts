@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { isTracker } from '../src/trackers.ts';
 
 describe('blocage de la mesure d’audience et de la publicité', () => {
-  it('bloque les services rencontrés sur www.esiee-it.fr et les plus courants', () => {
+  it('bloque les services rencontrés sur un site Drupal et les plus courants', () => {
     for (const u of [
       'https://www.googletagmanager.com/gtag/js?id=G-XXXX',
       'https://www.google-analytics.com/g/collect?v=2',
@@ -23,8 +23,8 @@ describe('blocage de la mesure d’audience et de la publicité', () => {
 
   it('ne bloque pas ce qui fait partie de la page vue par l’utilisateur', () => {
     for (const u of [
-      'https://www.esiee-it.fr/fr',
-      'https://www.esiee-it.fr/core/misc/drupal.js',
+      'https://www.exemple.fr/fr',
+      'https://www.exemple.fr/core/misc/drupal.js',
       'https://kit-pro.fontawesome.com/releases/v6/css/pro.min.css',
       'https://fonts.googleapis.com/css2?family=Roboto',
       'https://fonts.gstatic.com/s/roboto/v30/a.woff2',
@@ -32,7 +32,7 @@ describe('blocage de la mesure d’audience et de la publicité', () => {
       'https://www.google.com/recaptcha/api.js',
       'https://www.youtube.com/embed/abc',
       'https://static.addtoany.com/menu/page.js',
-      'https://www.facebook.com/esiee.it',
+      'https://www.facebook.com/exemple',
       'https://tarteaucitron.io/load.js',
       'https://notmatomo.cloud.example.fr/x',
     ])

@@ -12,7 +12,6 @@ interface Base {
   kind: FixKind;
   label: string;
   explanation: string;
-  brandColor?: boolean;
 }
 
 /** Plage complète d'un attribut, espace qui le précède compris (pour le supprimer). */

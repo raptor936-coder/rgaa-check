@@ -24,10 +24,10 @@ describe('intégration dans n’importe quel site Drupal', () => {
   });
 
   it('la page d’analyse isolée garde sa CSP stricte', async () => {
-    const r = await app.inject({ method: 'GET', url: '/sandbox/frame.html', headers: { host: 'rgaa.esiee-it.fr' } });
+    const r = await app.inject({ method: 'GET', url: '/sandbox/frame.html', headers: { host: 'rgaa.exemple.fr' } });
     const csp = String(r.headers['content-security-policy']);
     expect(csp).toContain('sandbox allow-scripts');
     expect(csp).toContain("default-src 'none'");
-    expect(csp).toContain('frame-ancestors http://rgaa.esiee-it.fr https: http:');
+    expect(csp).toContain('frame-ancestors http://rgaa.exemple.fr https: http:');
   });
 });

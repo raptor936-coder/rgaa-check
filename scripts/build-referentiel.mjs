@@ -8,7 +8,7 @@ const src = JSON.parse(readFileSync(new URL('../packages/core/data/criteres-dinu
 // Nettoie le markdown du référentiel : [texte](#ancre) -> texte, `code` -> code.
 const clean = (s) => s.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/`/g, '').replace(/\s+/g, ' ').trim();
 
-// Thématique de l'outil (regroupement demandé par ESIEE-IT) pour chaque thématique RGAA.
+// Thématique de l'outil (regroupement simplifié) pour chaque thématique RGAA.
 const TOPIC_TO_THEME = {
   1: 'images', 2: 'medias', 3: 'couleurs', 4: 'medias', 5: 'tableaux', 6: 'liens', 7: 'navigation',
   8: 'structure', 9: 'structure', 10: 'presentation', 11: 'formulaires', 12: 'navigation', 13: 'consultation',

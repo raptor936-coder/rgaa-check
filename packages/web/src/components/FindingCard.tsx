@@ -113,7 +113,6 @@ function FixBlock({ fix, accepted, acceptedValue, disabled, onAccept }: { fix: F
     <div className={`rounded-lg border p-3 ${accepted ? 'border-succes bg-succes-fond' : 'border-bord bg-fond/50'}`}>
       <div className="flex flex-wrap items-center gap-2">
         <FixKindBadge kind={fix.kind} />
-        {fix.brandColor && <Badge tone="alerte">Couleur de l’identité ESIEE-IT : validation requise</Badge>}
       </div>
       <p className="font-semibold mt-1">{fix.label}</p>
       <p className="mt-1">{fix.explanation}</p>

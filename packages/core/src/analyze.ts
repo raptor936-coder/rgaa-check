@@ -1,7 +1,7 @@
 // Assemblage d'une analyse complète : règles RGAA Check + résultats axe-core + statut des 106 critères.
 import type { AnalysisOptions, AnalysisResult, CriterionResult, Finding, RuleResult, RunnerOutput, Theme } from './types.ts';
 import { parseSource, getAttr, type ParsedSource, type El } from './html/parse.ts';
-import { runEsieeRules } from './rules/index.ts';
+import { runRgaaRules } from './rules/index.ts';
 import { buildMapping, convertAxe, cmpCrit } from './axe/convert.ts';
 import { CRITERIA, REFERENTIEL_VERSION } from './referentiel/index.ts';
 import { SEVERITY_ORDER, THEMES, SCORE_DISCLAIMER } from './themes.ts';
@@ -83,7 +83,7 @@ export function buildAnalysis(input: BuildInput): AnalysisResult {
   const limitations: string[] = [...(input.limitations ?? [])];
   let complete = !input.incomplete;
 
-  const esiee = runEsieeRules(p);
+  const rgaa = runRgaaRules(p);
   let axeFindings: Finding[] = [];
   let axeRules: RuleResult[] = [];
   let mappingExact = true;
@@ -98,12 +98,12 @@ export function buildAnalysis(input: BuildInput): AnalysisResult {
 
   // Puces seules déjà couvertes par une fausse liste : la fiche « symbole seul » d'axe ferait doublon
   // (la correction de la liste supprime ces paragraphes).
-  const markers = new Set(esiee.findings.flatMap((f) => (f.ruleId === 'esiee-fausse-liste' ? ((f.data?.marqueurs as number[] | undefined) ?? []) : [])));
+  const markers = new Set(rgaa.findings.flatMap((f) => (f.ruleId === 'rgaa-fausse-liste' ? ((f.data?.marqueurs as number[] | undefined) ?? []) : [])));
   if (markers.size)
     axeFindings = axeFindings.filter(
       (f) => !(f.ruleId === 'color-contrast' && f.data?.messageKey === 'nonBmp' && f.element.location && markers.has(f.element.location.startOffset)),
     );
-  const findings = [...axeFindings, ...esiee.findings].sort(
+  const findings = [...axeFindings, ...rgaa.findings].sort(
     (a, b) =>
       (a.status === b.status ? 0 : a.status === 'violation' ? -1 : 1) ||
       SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity) ||
@@ -116,7 +116,7 @@ export function buildAnalysis(input: BuildInput): AnalysisResult {
     seen.set(f.id, n + 1);
     if (n) f.id = `${f.id}#${n}`;
   }
-  const rules = [...axeRules, ...esiee.rules];
+  const rules = [...axeRules, ...rgaa.rules];
   const criteria = criteriaStatus(p, findings, rules, options.scope);
 
   const byTheme = Object.fromEntries(THEMES.map((t) => [t.id, { violations: 0, manual: 0 }])) as Record<Theme, { violations: number; manual: number }>;

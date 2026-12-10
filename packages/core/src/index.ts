@@ -11,6 +11,6 @@ export { applyPatches, patchesFromTemplates } from './fix/patch.ts';
 export { checkPreservation, type PreservationReport } from './fix/preserve.ts';
 export { renderReportHtml, type AppliedFixSummary, type ReportExtras } from './report/html.ts';
 export { contrastRatio, parseColor, nearestCompliantColor } from './color.ts';
-export { ESIEE_RULES } from './rules/index.ts';
+export { RGAA_RULES } from './rules/index.ts';
 export { correctionFromDecisions, type Decision, type CorrectionResult } from './fix/session.ts';
 export { aggregateSite, renderSiteReportHtml, type SitePageInput, type SiteSummary, type SiteProblem, type SiteRepeated, type SiteCriterion } from './site.ts';

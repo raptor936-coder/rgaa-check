@@ -1,5 +1,5 @@
 // Thématique C – Liens (RGAA 6) et documents en téléchargement (RGAA 13.3).
-import type { EsieeRule } from './framework.ts';
+import type { RgaaRule } from './framework.ts';
 import { makeFinding, norm } from './framework.ts';
 import type { El } from '../html/parse.ts';
 import { accessibleText, getAttr, hasAttr, textContent, attrLoc, escapeAttr } from '../html/parse.ts';
@@ -21,9 +21,9 @@ const links = (els: El[]) => els.filter((e) => e.tagName === 'a' && hasAttr(e, '
 /** Texte complet annoncé : aria-label, aria-labelledby (non résolu), title en complément. */
 const linkName = (a: El) => accessibleText(a);
 
-export const linkRules: EsieeRule[] = [
+export const linkRules: RgaaRule[] = [
   {
-    id: 'esiee-lien-ambigu',
+    id: 'rgaa-lien-ambigu',
     title: 'Intitulé de lien ambigu',
     theme: 'liens',
     criteria: ['6.1'],
@@ -67,7 +67,7 @@ export const linkRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-lien-nouvelle-fenetre',
+    id: 'rgaa-lien-nouvelle-fenetre',
     title: "Ouverture dans une nouvelle fenêtre non signalée",
     theme: 'liens',
     criteria: ['6.1'],
@@ -108,7 +108,7 @@ export const linkRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-liens-identiques',
+    id: 'rgaa-liens-identiques',
     title: 'Même intitulé pour des destinations différentes',
     theme: 'liens',
     criteria: ['6.1'],
@@ -134,7 +134,7 @@ export const linkRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-lien-comme-bouton',
+    id: 'rgaa-lien-comme-bouton',
     title: 'Lien sans destination utilisé comme bouton',
     theme: 'navigation',
     criteria: ['7.1', '6.1'],
@@ -153,7 +153,7 @@ export const linkRules: EsieeRule[] = [
     },
   },
   {
-    id: 'esiee-document-telechargeable',
+    id: 'rgaa-document-telechargeable',
     title: 'Document en téléchargement à vérifier',
     theme: 'consultation',
     criteria: ['13.3'],

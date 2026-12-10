@@ -40,12 +40,11 @@ describe('analyse axe-core dans une iframe isolée', () => {
     expect(rule(r, 'label').length).toBeGreaterThan(0);
   });
 
-  it('contraste insuffisant avec couleur proposée et alerte couleur de marque', async () => {
+  it('contraste insuffisant avec couleur proposée', async () => {
     const r = await analyze(page, fixture('09-contraste-insuffisant.html'));
     const fs = rule(r, 'color-contrast');
     expect(fs).toHaveLength(2);
     expect(fs.every((f) => f.status === 'violation')).toBe(true);
-    expect(fs.flatMap((f) => f.fixes).some((x) => x.brandColor)).toBe(true);
     // Le texte #5b5b5b sur blanc (6,6:1) n'est pas signalé.
     expect(fs.some((f) => f.element.snippet.includes('#5b5b5b'))).toBe(false);
   });
@@ -59,7 +58,7 @@ describe('analyse axe-core dans une iframe isolée', () => {
   it('puces seules dans des paragraphes séparés : une fausse liste, sans fiche de contraste en doublon', async () => {
     const source = fixture('16-coches-separees.html');
     const r = await analyze(page, source);
-    const [liste] = rule(r, 'esiee-fausse-liste');
+    const [liste] = rule(r, 'rgaa-fausse-liste');
     expect(liste.data).toMatchObject({ elements: 3 });
     expect(liste.confidence).toBe('elevee');
     // Les « ✓ » couverts par la liste ne donnent plus de fiche « contraste ».
@@ -73,7 +72,7 @@ describe('analyse axe-core dans une iframe isolée', () => {
     expect(output.match(/<li/g)).toHaveLength(3);
     // Après correction, plus de fausse liste.
     const after = await analyze(page, output);
-    expect(rule(after, 'esiee-fausse-liste')).toEqual([]);
+    expect(rule(after, 'rgaa-fausse-liste')).toEqual([]);
   });
 
   it('symbole seul hors liste : fiche claire, gravité mineure', async () => {
@@ -87,7 +86,7 @@ describe('analyse axe-core dans une iframe isolée', () => {
 
   it('une seule paire « puce + paragraphe » n’est pas signalée comme liste', async () => {
     const r = await analyze(page, '<p>✓</p><p>Un seul avantage.</p><p>Texte suivant.</p>');
-    expect(rule(r, 'esiee-fausse-liste')).toEqual([]);
+    expect(rule(r, 'rgaa-fausse-liste')).toEqual([]);
   });
 
   it('bouton sans nom accessible', async () => {

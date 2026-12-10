@@ -49,8 +49,5 @@ export const FIX_KIND_LABEL: Record<FixKind, string> = {
   editoriale: 'Intervention éditoriale',
 };
 
-/** Couleurs de l'identité visuelle ESIEE-IT : jamais modifiées sans validation. */
-export const BRAND_COLORS = ['#2456a6', '#3979c9', '#eef4fc', '#dce7f5', '#5b5b5b'];
-
 export const SCORE_DISCLAIMER =
   "Indicateur interne calculé sur les seuls contrôles automatisés. Ce n'est pas un taux de conformité RGAA : seule un audit complet, avec vérifications humaines, permet de l'établir.";

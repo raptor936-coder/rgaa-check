@@ -26,7 +26,7 @@ describe('performance', () => {
   it('le titre précédent proposé pour un lien ambigu reste le bon', () => {
     const source = '<h2>A</h2><p><a href="/a">En savoir plus</a></p><h3 aria-hidden="true">X</h3><h2>B</h2><p><a href="/b">En savoir plus</a></p>';
     const r = buildAnalysis({ source, runner: null, options: { mode: 'html', scope: 'fragment', name: 't' } });
-    const ctx = r.findings.filter((f) => f.ruleId === 'esiee-lien-ambigu').map((f) => f.data?.contexte);
+    const ctx = r.findings.filter((f) => f.ruleId === 'rgaa-lien-ambigu').map((f) => f.data?.contexte);
     expect(ctx).toEqual(['A', 'B']);
   });
 });

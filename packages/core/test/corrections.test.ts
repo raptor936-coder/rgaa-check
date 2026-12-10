@@ -62,11 +62,11 @@ describe('cas précis', () => {
   it('hiérarchie corrigée : h4 -> h3 avec la classe conservée, puis plus d’erreur', async () => {
     const src = fixture('06-titres-hierarchie.html');
     const r = await analyze(page, src, 'titres');
-    const fix = r.findings.find((f) => f.ruleId === 'esiee-titres-hierarchie')!.fixes[0];
+    const fix = r.findings.find((f) => f.ruleId === 'rgaa-titres-hierarchie')!.fixes[0];
     const out = applyPatches(src, fix.patches).output;
     expect(out).toContain('<h3 class="titre-bleu">Le bureau des étudiants</h3>');
     const after = await analyze(page, out, 'titres');
-    expect(after.findings.some((f) => f.ruleId === 'esiee-titres-hierarchie')).toBe(false);
+    expect(after.findings.some((f) => f.ruleId === 'rgaa-titres-hierarchie')).toBe(false);
   });
 
   it('contraste corrigé : la nouvelle couleur passe le contrôle', async () => {

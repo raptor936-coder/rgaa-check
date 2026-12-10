@@ -131,9 +131,9 @@ describe('recherche des pages d’un site', () => {
   });
 
   it('normalisation des adresses candidates', () => {
-    const b = new URL('https://www.esiee-it.fr/fr');
-    expect(discover.normalizeCandidate('/fr/formations#haut', b, true)).toBe('https://www.esiee-it.fr/fr/formations');
-    expect(discover.normalizeCandidate('https://esiee-it.fr/fr/a?utm_medium=x&p=1', b, true)).toBe('https://esiee-it.fr/fr/a?p=1');
+    const b = new URL('https://www.exemple.fr/fr');
+    expect(discover.normalizeCandidate('/fr/formations#haut', b, true)).toBe('https://www.exemple.fr/fr/formations');
+    expect(discover.normalizeCandidate('https://exemple.fr/fr/a?utm_medium=x&p=1', b, true)).toBe('https://exemple.fr/fr/a?p=1');
     expect(discover.normalizeCandidate('/sites/default/files/x.pdf', b, true)).toBeNull();
     expect(discover.normalizeCandidate('/fr/user/login', b, true)).toBeNull();
     expect(discover.normalizeCandidate('https://autre.fr/', b, true)).toBeNull();

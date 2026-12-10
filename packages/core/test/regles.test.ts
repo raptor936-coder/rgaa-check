@@ -19,34 +19,34 @@ describe('règles RGAA Check', () => {
 
   it('alternatives génériques ou nom de fichier', () => {
     const r = run('02-image-sans-alt.html');
-    expect(ids(r).filter((i) => i === 'esiee-img-alt-generique')).toHaveLength(2);
+    expect(ids(r).filter((i) => i === 'rgaa-img-alt-generique')).toHaveLength(2);
   });
 
   it('image décorative avec title', () => {
     const r = run('03-image-decorative.html');
-    expect(ids(r)).toContain('esiee-img-decorative-titre');
+    expect(ids(r)).toContain('rgaa-img-decorative-titre');
     // L'image décorative correcte (alt="" sans title) n'est pas signalée.
-    expect(r.findings.filter((f) => f.ruleId.startsWith('esiee-img'))).toHaveLength(1);
+    expect(r.findings.filter((f) => f.ruleId.startsWith('rgaa-img'))).toHaveLength(1);
   });
 
   it('liens ambigus, nouvelle fenêtre, documents', () => {
     const r = run('05-lien-ambigu.html');
-    expect(ids(r).filter((i) => i === 'esiee-lien-ambigu')).toHaveLength(3);
-    expect(ids(r)).toContain('esiee-lien-nouvelle-fenetre');
-    expect(ids(r)).toContain('esiee-document-telechargeable');
-    const amb = r.findings.find((f) => f.ruleId === 'esiee-lien-ambigu')!;
+    expect(ids(r).filter((i) => i === 'rgaa-lien-ambigu')).toHaveLength(3);
+    expect(ids(r)).toContain('rgaa-lien-nouvelle-fenetre');
+    expect(ids(r)).toContain('rgaa-document-telechargeable');
+    const amb = r.findings.find((f) => f.ruleId === 'rgaa-lien-ambigu')!;
     // La suggestion reprend le titre de section existant (rien n'est inventé).
     expect(amb.fixes[0].input?.suggestion).toBe(': BTS Services informatiques aux organisations');
   });
 
   it('hiérarchie des titres, faux titre, h1 dans un fragment', () => {
     const r = run('06-titres-hierarchie.html');
-    const saut = r.findings.find((f) => f.ruleId === 'esiee-titres-hierarchie')!;
+    const saut = r.findings.find((f) => f.ruleId === 'rgaa-titres-hierarchie')!;
     expect(saut.status).toBe('violation');
     expect(saut.element.location?.startLine).toBe(3);
     expect(saut.fixes[0].label).toContain('<h3>');
-    expect(ids(r)).toContain('esiee-faux-titre');
-    expect(ids(r)).toContain('esiee-h1-fragment');
+    expect(ids(r)).toContain('rgaa-faux-titre');
+    expect(ids(r)).toContain('rgaa-h1-fragment');
   });
 
   it('pas de h1 exigé pour un fragment', () => {
@@ -57,36 +57,36 @@ describe('règles RGAA Check', () => {
 
   it('tableau sans en-tête et attributs de présentation', () => {
     const r = run('07-tableau-sans-entete.html');
-    expect(ids(r)).toContain('esiee-tableau-sans-entete');
-    expect(ids(r)).toContain('esiee-presentation-html');
+    expect(ids(r)).toContain('rgaa-tableau-sans-entete');
+    expect(ids(r)).toContain('rgaa-presentation-html');
   });
 
   it('formulaire : placeholder seul, obligatoire, groupe', () => {
     const r = run('08-formulaire-sans-label.html');
-    expect(ids(r)).toEqual(expect.arrayContaining(['esiee-champ-placeholder-seul', 'esiee-champ-obligatoire', 'esiee-groupe-champs']));
+    expect(ids(r)).toEqual(expect.arrayContaining(['rgaa-champ-placeholder-seul', 'rgaa-champ-obligatoire', 'rgaa-groupe-champs']));
   });
 
   it('fausse liste à puces', () => {
     const r = run('10-liste-mal-structuree.html');
-    const f = r.findings.find((x) => x.ruleId === 'esiee-fausse-liste')!;
+    const f = r.findings.find((x) => x.ruleId === 'rgaa-fausse-liste')!;
     expect(f.data?.paragraphes).toBe(3);
     expect(f.fixes[0].patches[0].text).toContain('<li>Être titulaire du baccalauréat</li>');
   });
 
   it('élément cliquable non natif', () => {
-    expect(ids(run('11-bouton-sans-nom.html'))).toContain('esiee-clic-non-natif');
+    expect(ids(run('11-bouton-sans-nom.html'))).toContain('rgaa-clic-non-natif');
   });
 
   it('médias Drupal et lecteur intégré', () => {
     const r = run('12-drupal-media.html');
-    expect(r.findings.filter((f) => f.ruleId === 'esiee-drupal-media')).toHaveLength(1); // le second a un alt
-    expect(ids(r)).toEqual(expect.arrayContaining(['esiee-media-integre', 'esiee-lecture-auto']));
+    expect(r.findings.filter((f) => f.ruleId === 'rgaa-drupal-media')).toHaveLength(1); // le second a un alt
+    expect(ids(r)).toEqual(expect.arrayContaining(['rgaa-media-integre', 'rgaa-lecture-auto']));
   });
 
   it('positions exactes dans le code source (lignes et colonnes)', () => {
     const src = fixture('06-titres-hierarchie.html');
     const r = run('06-titres-hierarchie.html');
-    const h4 = r.findings.find((f) => f.ruleId === 'esiee-titres-hierarchie')!.element.location!;
+    const h4 = r.findings.find((f) => f.ruleId === 'rgaa-titres-hierarchie')!.element.location!;
     expect(src.slice(h4.startOffset, h4.startOffset + 4)).toBe('<h4 ');
     expect(h4.startCol).toBe(1);
   });

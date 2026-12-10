@@ -54,6 +54,7 @@ export interface StoredSite {
   notes: string[];
 }
 
+// Nom de base historique, conservé pour ne pas perdre l'historique déjà enregistré.
 export const db = new Dexie('rgaa-esiee-it') as Dexie & {
   analyses: EntityTable<StoredAnalysis, 'id'>;
   sites: EntityTable<StoredSite, 'id'>;

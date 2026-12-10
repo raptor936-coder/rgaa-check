@@ -1,6 +1,6 @@
 // Types partagés par le moteur d'analyse, le moteur de correction, les rapports et l'interface.
 
-/** Thématiques affichées dans l'outil (regroupement adapté aux équipes ESIEE-IT). */
+/** Thématiques affichées dans l'outil (regroupement simplifié des thématiques RGAA). */
 export type Theme =
   | 'images'
   | 'structure'
@@ -77,8 +77,6 @@ export interface Fix {
     suggestion?: string;
     templates: PatchTemplate[];
   };
-  /** La correction touche une couleur de l'identité visuelle ESIEE-IT. */
-  brandColor?: boolean;
 }
 
 export interface ElementRef {
@@ -92,7 +90,7 @@ export interface Finding {
   /** Identifiant stable dans une analyse (règle + position). */
   id: string;
   ruleId: string;
-  engine: 'axe' | 'esiee';
+  engine: 'axe' | 'rgaa';
   status: FindingStatus;
   theme: Theme;
   /** Critères RGAA (ex. « 1.1 »). Vide si la règle est une bonne pratique hors RGAA. */
@@ -112,7 +110,7 @@ export interface Finding {
 
 export interface RuleResult {
   ruleId: string;
-  engine: 'axe' | 'esiee';
+  engine: 'axe' | 'rgaa';
   title: string;
   theme: Theme;
   criteria: string[];

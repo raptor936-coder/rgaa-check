@@ -30,8 +30,8 @@ describe('moteur de patchs', () => {
   });
 
   it('échappe les saisies de l’utilisateur', () => {
-    const [attr] = patchesFromTemplates([{ start: 0, end: 0, text: ' alt="{value}"', escape: 'attr' }], 'Logo "ESIEE" <b>');
-    expect(attr.text).toBe(' alt="Logo &quot;ESIEE&quot; &lt;b>"');
+    const [attr] = patchesFromTemplates([{ start: 0, end: 0, text: ' alt="{value}"', escape: 'attr' }], 'Logo "Exemple" <b>');
+    expect(attr.text).toBe(' alt="Logo &quot;Exemple&quot; &lt;b>"');
     const [txt] = patchesFromTemplates([{ start: 0, end: 0, text: '<span>{value}</span>', escape: 'text' }], 'a<script>');
     expect(txt.text).toBe('<span>a&lt;script&gt;</span>');
   });
