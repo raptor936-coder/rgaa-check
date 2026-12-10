@@ -137,16 +137,23 @@ function FixBlock({ fix, accepted, acceptedValue, disabled, onAccept }: { fix: F
           </div>
         </div>
       )}
-      {!noPatch && (
-        <button
-          type="button"
-          className="btn btn-primary btn-sm mt-2"
-          disabled={disabled || (needsInput && !value.trim())}
-          onClick={() => onAccept(needsInput ? value.trim() : undefined)}
-        >
-          {accepted ? 'Correction acceptée – mettre à jour' : 'Accepter cette correction'}
-        </button>
-      )}
+      {!noPatch &&
+        (accepted && !needsInput ? (
+          // Correction sans valeur à saisir : déjà appliquée, rien à mettre à jour.
+          <p className="mt-2 font-semibold text-succes">
+            <span aria-hidden="true">✓ </span>Correction acceptée : elle est appliquée au code corrigé. Pour revenir en arrière, utilisez « Annuler la correction ».
+          </p>
+        ) : (
+          <button
+            type="button"
+            className="btn btn-primary btn-sm mt-2"
+            // Valeur saisie : le bouton ne sert que si la valeur a changé depuis l'acceptation.
+            disabled={disabled || (needsInput && (!value.trim() || (accepted && value.trim() === acceptedValue)))}
+            onClick={() => onAccept(needsInput ? value.trim() : undefined)}
+          >
+            {accepted ? 'Mettre à jour la correction avec ce texte' : 'Accepter cette correction'}
+          </button>
+        ))}
     </div>
   );
 }

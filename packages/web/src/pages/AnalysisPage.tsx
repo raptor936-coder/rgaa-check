@@ -71,8 +71,9 @@ function AnalysisView({ initial }: { initial: StoredAnalysis }) {
     const decisions = { ...a.decisions };
     if (d) decisions[f.id] = d;
     else delete decisions[f.id];
+    const updated = d?.state === 'accepted' && a.decisions[f.id]?.state === 'accepted';
     persist({ ...a, decisions });
-    announce(d ? (d.state === 'ignored' ? 'Point ignoré.' : 'Correction acceptée.') : 'Décision annulée.');
+    announce(d ? (d.state === 'ignored' ? 'Point ignoré.' : updated ? 'Correction mise à jour.' : 'Correction acceptée.') : 'Décision annulée.');
   };
 
   // Analyse ouverte depuis CKEditor (module Drupal) : le code corrigé peut y être renvoyé.

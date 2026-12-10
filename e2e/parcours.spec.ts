@@ -24,6 +24,9 @@ test('analyse, correction, nouvelle analyse et exports @multi', async ({ page })
   await contraste.getByRole('button', { name: 'Voir le détail et les corrections' }).click();
   await contraste.getByRole('button', { name: 'Accepter cette correction' }).first().click();
   await expect(contraste).toContainText('Correction acceptée');
+  // Plus de bouton « mettre à jour » sans effet : un message indique que la correction est appliquée.
+  await expect(contraste).toContainText('elle est appliquée au code corrigé');
+  await expect(contraste.getByRole('button', { name: /mettre à jour/i })).toHaveCount(0);
 
   await page.getByRole('tab', { name: /Correction/ }).click();
   await expect(main).toContainText('1 correction(s) appliquée(s)');
