@@ -10,6 +10,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the RGAA Check settings form and help page.
+ *
+ * @group rgaa_check
  */
 #[Group('rgaa_check')]
 #[RunTestsInSeparateProcesses]

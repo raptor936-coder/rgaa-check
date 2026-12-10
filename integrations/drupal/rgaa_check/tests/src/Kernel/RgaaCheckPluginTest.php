@@ -12,6 +12,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the CKEditor 5 plugin and the translation project of RGAA Check.
+ *
+ * @group rgaa_check
  */
 #[Group('rgaa_check')]
 #[RunTestsInSeparateProcesses]

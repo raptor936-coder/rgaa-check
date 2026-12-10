@@ -1,0 +1,18 @@
+# Same settings as the default file of the drupal.org GitLab templates, plus
+# one rule for Drupal 10 (previous major version jobs).
+parameters:
+  level: 0
+  fileExtensions:
+    - php
+    - module
+    - inc
+    - install
+    - theme
+    - profile
+  reportUnmatchedIgnoredErrors: false
+  ignoreErrors:
+    # new static() is a best practice in Drupal.
+    - "#^Unsafe usage of new static#"
+    # Drupal 10 has no #[Hook] or #[LegacyHook] attribute, and PHPUnit 9 has no
+    # attributes: PHP ignores attributes whose class does not exist.
+    - "#^Attribute class (Drupal\\\\Core\\\\Hook\\\\Attribute|PHPUnit\\\\Framework\\\\Attributes)\\\\\\w+ does not exist\\.$#"
